@@ -1,0 +1,385 @@
+2021-04-01 20:14:23,245 INFO (StartupInfoLogger.java:50)- Starting CodeCovApplication on Yhcreak.local with PID 43597 (started by apple in /Users/apple/IdeaProjects/super-jacoco-master 2)
+2021-04-01 20:14:23,245 INFO (StartupInfoLogger.java:50)- Starting CodeCovApplication on Yhcreak.local with PID 43597 (started by apple in /Users/apple/IdeaProjects/super-jacoco-master 2)
+2021-04-01 20:14:23,249 DEBUG (StartupInfoLogger.java:53)- Running with Spring Boot v2.0.2.RELEASE, Spring v5.0.6.RELEASE
+2021-04-01 20:14:23,249 DEBUG (StartupInfoLogger.java:53)- Running with Spring Boot v2.0.2.RELEASE, Spring v5.0.6.RELEASE
+2021-04-01 20:14:23,251 INFO (SpringApplication.java:659)- No active profile set, falling back to default profiles: default
+2021-04-01 20:14:23,251 INFO (SpringApplication.java:659)- No active profile set, falling back to default profiles: default
+2021-04-01 20:14:23,531 INFO (AbstractApplicationContext.java:590)- Refreshing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@44901a69: startup date [Thu Apr 01 20:14:23 CST 2021]; root of context hierarchy
+2021-04-01 20:14:24,921 INFO (PostProcessorRegistrationDelegate.java:328)- Bean 'org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration' of type [org.springframework.transaction.annotation.ProxyTransactionManagementConfiguration$$EnhancerBySpringCGLIB$$8ac421bb] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2021-04-01 20:14:25,335 INFO (TomcatWebServer.java:91)- Tomcat initialized with port(s): 8899 (http)
+2021-04-01 20:14:25,349 INFO (DirectJDKLog.java:180)- Initializing ProtocolHandler ["http-nio-8899"]
+2021-04-01 20:14:25,358 INFO (DirectJDKLog.java:180)- Starting service [Tomcat]
+2021-04-01 20:14:25,358 INFO (DirectJDKLog.java:180)- Starting Servlet Engine: Apache Tomcat/8.5.31
+2021-04-01 20:14:25,362 INFO (DirectJDKLog.java:180)- The APR based Apache Tomcat Native library which allows optimal performance in production environments was not found on the java.library.path: [/Users/apple/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+2021-04-01 20:14:25,445 INFO (DirectJDKLog.java:180)- Initializing Spring embedded WebApplicationContext
+2021-04-01 20:14:25,445 INFO (ServletWebServerApplicationContext.java:285)- Root WebApplicationContext: initialization completed in 1914 ms
+2021-04-01 20:14:25,588 INFO (ServletRegistrationBean.java:185)- Servlet dispatcherServlet mapped to [/]
+2021-04-01 20:14:25,595 INFO (AbstractFilterRegistrationBean.java:244)- Mapping filter: 'characterEncodingFilter' to: [/*]
+2021-04-01 20:14:25,595 INFO (AbstractFilterRegistrationBean.java:244)- Mapping filter: 'hiddenHttpMethodFilter' to: [/*]
+2021-04-01 20:14:25,595 INFO (AbstractFilterRegistrationBean.java:244)- Mapping filter: 'httpPutFormContentFilter' to: [/*]
+2021-04-01 20:14:25,595 INFO (AbstractFilterRegistrationBean.java:244)- Mapping filter: 'requestContextFilter' to: [/*]
+2021-04-01 20:14:26,487 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/cov/triggerUnitCover],methods=[POST]}" onto public com.xiaoju.basetech.entity.HttpResult<java.lang.Boolean> com.xiaoju.basetech.controller.CodeCovController.triggerUnitCover(com.xiaoju.basetech.entity.UnitCoverRequest)
+2021-04-01 20:14:26,489 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/cov/getUnitCoverResult],methods=[GET]}" onto public com.xiaoju.basetech.entity.HttpResult<com.xiaoju.basetech.entity.CoverResult> com.xiaoju.basetech.controller.CodeCovController.getCoverResult(java.lang.String)
+2021-04-01 20:14:26,490 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/cov/triggerEnvCov],methods=[POST],produces=[application/json;charset=UTF-8]}" onto public com.xiaoju.basetech.entity.HttpResult<java.lang.Boolean> com.xiaoju.basetech.controller.CodeCovController.triggerEnvCov(com.xiaoju.basetech.entity.EnvCoverRequest)
+2021-04-01 20:14:26,490 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/cov/getEnvCoverResult],methods=[GET],produces=[application/json;charset=UTF-8]}" onto public com.xiaoju.basetech.entity.HttpResult<com.xiaoju.basetech.entity.CoverResult> com.xiaoju.basetech.controller.CodeCovController.getEnvCoverResult(java.lang.String)
+2021-04-01 20:14:26,491 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/cov/getLocalCoverResult],methods=[POST],produces=[application/json;charset=UTF-8]}" onto public com.xiaoju.basetech.entity.HttpResult<com.xiaoju.basetech.entity.CoverResult> com.xiaoju.basetech.controller.CodeCovController.getEnvLocalCoverResult(com.xiaoju.basetech.entity.LocalHostRequestParam)
+2021-04-01 20:14:26,497 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/swagger-resources/configuration/ui]}" onto public org.springframework.http.ResponseEntity<springfox.documentation.swagger.web.UiConfiguration> springfox.documentation.swagger.web.ApiResourceController.uiConfiguration()
+2021-04-01 20:14:26,498 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/swagger-resources/configuration/security]}" onto public org.springframework.http.ResponseEntity<springfox.documentation.swagger.web.SecurityConfiguration> springfox.documentation.swagger.web.ApiResourceController.securityConfiguration()
+2021-04-01 20:14:26,499 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/swagger-resources]}" onto public org.springframework.http.ResponseEntity<java.util.List<springfox.documentation.swagger.web.SwaggerResource>> springfox.documentation.swagger.web.ApiResourceController.swaggerResources()
+2021-04-01 20:14:26,502 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/error]}" onto public org.springframework.http.ResponseEntity<java.util.Map<java.lang.String, java.lang.Object>> org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController.error(javax.servlet.http.HttpServletRequest)
+2021-04-01 20:14:26,502 INFO (AbstractHandlerMethodMapping.java:547)- Mapped "{[/error],produces=[text/html]}" onto public org.springframework.web.servlet.ModelAndView org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController.errorHtml(javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse)
+2021-04-01 20:14:26,674 INFO (PropertySourcedRequestMappingHandlerMapping.java:69)- Mapped URL path [/v2/api-docs] onto method [public org.springframework.http.ResponseEntity<springfox.documentation.spring.web.json.Json> springfox.documentation.swagger2.web.Swagger2Controller.getDocumentation(java.lang.String,javax.servlet.http.HttpServletRequest)]
+2021-04-01 20:14:26,788 INFO (AbstractUrlHandlerMapping.java:373)- Mapped URL path [/**/favicon.ico] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2021-04-01 20:14:26,952 INFO (RequestMappingHandlerAdapter.java:574)- Looking for @ControllerAdvice: org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@44901a69: startup date [Thu Apr 01 20:14:23 CST 2021]; root of context hierarchy
+2021-04-01 20:14:27,014 INFO (AbstractUrlHandlerMapping.java:373)- Mapped URL path [/webjars/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2021-04-01 20:14:27,014 INFO (AbstractUrlHandlerMapping.java:373)- Mapped URL path [/**] onto handler of type [class org.springframework.web.servlet.resource.ResourceHttpRequestHandler]
+2021-04-01 20:14:27,047 INFO (ExceptionHandlerExceptionResolver.java:288)- Detected @ExceptionHandler methods in globalExceptionHandler
+2021-04-01 20:14:27,369 INFO (OptionalLiveReloadServer.java:57)- LiveReload server is running on port 35729
+2021-04-01 20:14:27,402 INFO (MBeanExporter.java:433)- Registering beans for JMX exposure on startup
+2021-04-01 20:14:27,404 INFO (MBeanExporter.java:895)- Bean with name 'dataSource' has been autodetected for JMX exposure
+2021-04-01 20:14:27,411 INFO (MBeanExporter.java:668)- Located MBean 'dataSource': registering with JMX server as MBean [com.zaxxer.hikari:name=dataSource,type=HikariDataSource]
+2021-04-01 20:14:27,416 INFO (DefaultLifecycleProcessor.java:351)- Starting beans in phase 2147483647
+2021-04-01 20:14:27,416 INFO (DocumentationPluginsBootstrapper.java:147)- Context refreshed
+2021-04-01 20:14:27,433 INFO (DocumentationPluginsBootstrapper.java:150)- Found 1 custom documentation plugin(s)
+2021-04-01 20:14:27,467 INFO (ApiListingReferenceScanner.java:41)- Scanning for api listing references
+2021-04-01 20:14:27,652 INFO (DirectJDKLog.java:180)- Starting ProtocolHandler ["http-nio-8899"]
+2021-04-01 20:14:27,671 INFO (DirectJDKLog.java:180)- Using a shared selector for servlet write/read
+2021-04-01 20:14:27,687 INFO (TomcatWebServer.java:206)- Tomcat started on port(s): 8899 (http) with context path ''
+2021-04-01 20:14:27,692 INFO (StartupInfoLogger.java:59)- Started CodeCovApplication in 4.894 seconds (JVM running for 6.38)
+2021-04-01 20:14:27,692 INFO (StartupInfoLogger.java:59)- Started CodeCovApplication in 4.894 seconds (JVM running for 6.38)
+2021-04-01 20:14:37,650 INFO (CodeCoverageScheduleJob.java:80)- 重置任务状态开始执行............
+2021-04-01 20:14:37,650 INFO (CodeCoverageScheduleJob.java:80)- 重置任务状态开始执行............
+2021-04-01 20:14:37,669 INFO (HikariDataSource.java:110)- HikariPool-1 - Starting...
+2021-04-01 20:14:37,935 INFO (HikariDataSource.java:123)- HikariPool-1 - Start completed.
+2021-04-01 20:14:37,943 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:14:37,943 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:14:37,961 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:14:37,961 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:14:37,974 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:14:37,974 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:14:37,976 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:14:37,976 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: UPDATE diff_coverage_report SET `request_status`=0, `diffmethod`='', `report_url`='', `line_coverage`=-1, `branch_coverage`=-1, `err_msg`='', `log_file`='' WHERE `update_time`< ? AND `request_status`>0 AND `request_status`<200 AND `from`=1 limit 1 
+2021-04-01 20:14:37,976 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:14:37,976 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: UPDATE diff_coverage_report SET `request_status`=0, `diffmethod`='', `report_url`='', `line_coverage`=-1, `branch_coverage`=-1, `err_msg`='', `log_file`='' WHERE `update_time`< ? AND `request_status`>0 AND `request_status`<200 AND `from`=1 limit 1 
+2021-04-01 20:14:37,976 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 2021-04-01 18:14:37(String)
+2021-04-01 20:14:37,976 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 2021-04-01 18:14:37(String)
+2021-04-01 20:14:37,984 DEBUG (BaseJdbcLogger.java:181)- <==    Updates: 0
+2021-04-01 20:14:37,984 DEBUG (BaseJdbcLogger.java:181)- <==    Updates: 0
+2021-04-01 20:14:47,988 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:14:47,988 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:14:47,989 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:14:47,989 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:14:47,993 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:14:47,993 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:14:47,993 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:14:47,993 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:14:58,004 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:14:58,004 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:14:58,006 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:14:58,006 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:14:58,014 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:14:58,014 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:14:58,015 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:14:58,015 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:08,026 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:08,026 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:08,027 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:08,027 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:08,037 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:08,037 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:08,037 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:08,037 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:18,048 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:18,048 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:18,050 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:18,050 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:18,054 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:18,054 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:18,055 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:18,055 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:28,062 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:28,062 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:28,064 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:28,064 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:28,072 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:28,072 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:28,073 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:28,073 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:38,091 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:38,091 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:38,092 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:38,092 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:38,102 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:38,102 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:38,103 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:38,103 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:48,116 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:48,116 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:48,118 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:48,118 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:48,126 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:48,126 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:48,127 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:48,127 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:58,146 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:58,146 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:15:58,147 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:58,147 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:15:58,155 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:58,155 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:15:58,156 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:15:58,156 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:08,166 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:08,166 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:08,168 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:08,168 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:08,176 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:08,176 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:08,177 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:08,177 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:18,187 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:18,187 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:18,187 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:18,187 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:18,191 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:18,191 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:18,191 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:18,191 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:28,207 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:28,207 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:28,208 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:28,208 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:28,214 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:28,214 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:28,215 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:28,215 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:38,229 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:38,229 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:38,231 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:38,231 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:38,245 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:38,245 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:38,245 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:38,245 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:48,268 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:48,268 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:48,269 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:48,269 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:48,276 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:48,276 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:48,277 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:48,277 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:58,293 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:58,293 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:16:58,295 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:58,295 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:16:58,300 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:58,300 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:16:58,305 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:16:58,305 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:08,316 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:08,316 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:08,318 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:08,318 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:08,328 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:08,328 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:08,329 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:08,329 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:18,341 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:18,341 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:18,342 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:18,342 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:18,345 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:18,345 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:18,345 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:18,345 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:28,380 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:28,380 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:28,380 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:28,380 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:28,395 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:28,395 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:28,395 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:28,395 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:38,415 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:38,415 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:38,416 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:38,416 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:38,422 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:38,422 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:38,423 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:38,423 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:48,451 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:48,451 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:48,453 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:48,453 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:48,460 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:48,460 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:48,461 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:48,461 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:58,476 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:58,476 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:17:58,476 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:58,476 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:17:58,483 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:58,483 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:17:58,484 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:17:58,484 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:08,534 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:08,534 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:08,535 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:08,535 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:08,540 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:08,540 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:08,541 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:08,541 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:18,554 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:18,554 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:18,555 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:18,555 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:18,559 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:18,559 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:18,561 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:18,561 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:28,566 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:28,566 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:28,567 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:28,567 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:28,579 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:28,579 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:28,579 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:28,579 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:38,597 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:38,597 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:38,598 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:38,598 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:38,610 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:38,610 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:38,610 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:38,610 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:48,625 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:48,625 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:48,627 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:48,627 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:48,645 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:48,645 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:48,646 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:48,646 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:58,658 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:58,658 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:18:58,659 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:58,659 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:18:58,663 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:58,663 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:18:58,664 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:18:58,664 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:08,675 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:08,675 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:08,676 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:08,676 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:08,681 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:08,681 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:08,682 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:08,682 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:18,691 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:18,691 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:18,692 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:18,692 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:18,699 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:18,699 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:18,700 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:18,700 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:27,655 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:27,655 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:27,656 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 200(Integer), 2(Integer), 10(Integer)
+2021-04-01 20:19:27,656 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 200(Integer), 2(Integer), 10(Integer)
+2021-04-01 20:19:27,662 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:27,662 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:27,663 INFO (CodeCoverageScheduleJob.java:98)- 查询需要拉取exec文件的数据0条
+2021-04-01 20:19:27,663 INFO (CodeCoverageScheduleJob.java:98)- 查询需要拉取exec文件的数据0条
+2021-04-01 20:19:28,714 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:28,714 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:28,715 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:28,715 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:28,721 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:28,721 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:28,722 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:28,722 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:38,735 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:38,735 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:38,736 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:38,736 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:38,747 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:38,747 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:38,748 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:38,748 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:48,761 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:48,761 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:48,761 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:48,761 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:48,766 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:48,766 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:48,766 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:48,766 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:58,777 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:58,777 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:19:58,777 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:58,777 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:19:58,786 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:58,786 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:19:58,786 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:19:58,786 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:08,796 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:08,796 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:08,797 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:08,797 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:08,809 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:08,809 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:08,809 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:08,809 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:18,814 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:18,814 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:18,815 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:18,815 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:18,820 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:18,820 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:18,821 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:18,821 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:28,834 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:28,834 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:28,835 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:28,835 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:28,843 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:28,843 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:28,844 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:28,844 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:38,866 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:38,866 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:38,868 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:38,868 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:38,874 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:38,874 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:38,875 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:38,875 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:48,899 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:48,899 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:48,900 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:48,900 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:48,908 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:48,908 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:48,909 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:48,909 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:58,923 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:58,923 DEBUG (BaseJdbcLogger.java:181)- ==>  Preparing: SELECT * from diff_coverage_report WHERE `request_status`=? AND `from`=? ORDER BY `update_time` asc limit ? 
+2021-04-01 20:20:58,925 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:58,925 DEBUG (BaseJdbcLogger.java:181)- ==> Parameters: 0(Integer), 1(Integer), 1(Integer)
+2021-04-01 20:20:58,929 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:58,929 DEBUG (BaseJdbcLogger.java:181)- <==      Total: 0
+2021-04-01 20:20:58,930 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:20:58,930 INFO (CodeCoverageScheduleJob.java:56)- 查询需要diff的数据0条
+2021-04-01 20:21:03,952 INFO (AbstractApplicationContext.java:993)- Closing org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@44901a69: startup date [Thu Apr 01 20:14:23 CST 2021]; root of context hierarchy
+2021-04-01 20:21:03,955 INFO (DefaultLifecycleProcessor.java:366)- Stopping beans in phase 2147483647
+2021-04-01 20:21:03,957 INFO (MBeanExporter.java:451)- Unregistering JMX-exposed beans on shutdown
+2021-04-01 20:21:03,958 INFO (MBeanRegistrationSupport.java:183)- Unregistering JMX-exposed beans
+2021-04-01 20:21:03,961 INFO (HikariDataSource.java:381)- HikariPool-1 - Shutdown initiated...
+2021-04-01 20:21:03,971 INFO (HikariDataSource.java:383)- HikariPool-1 - Shutdown completed.
