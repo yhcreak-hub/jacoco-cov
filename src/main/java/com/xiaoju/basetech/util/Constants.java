@@ -9,7 +9,7 @@ package com.xiaoju.basetech.util;
 public class Constants {
 
     public static final String CODE_ROOT = System.getProperty("user.home")+"/super-jacoco/clonecode/";
-    public static final String LOG_PATH = System.getProperty("user.home")+"/super-jacoco/logs/";
+    public static final String LOG_PATH = System.getProperty("user.home")+"/super-jacoco/report/logs/";
     public static final String REPORT_PATH = System.getProperty("user.home")+"/super-jacoco/report/";
     public static final String NO_DIFFCODE_REPORT = LocalIpUtils.getTomcatBaseUrl() + "nodiffcode.html";
     public static final String JACOCO_RESOURE_PATH = System.getProperty("user.home")+"/super-jacoco/jacoco-resources";
