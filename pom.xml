@@ -29,6 +29,11 @@
     </properties>
 
     <dependencies>
+        <!--引入公司rocketmq -->
+<!--        <dependency>-->
+<!--            <groupId>com.guahao.spring.boot</groupId>-->
+<!--            <artifactId>guahao-spring-boot-starter-rocket</artifactId>-->
+<!--        </dependency>-->
         <dependency>
             <groupId>org.jodd</groupId>
             <artifactId>jodd-core</artifactId>

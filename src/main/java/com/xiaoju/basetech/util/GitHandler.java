@@ -6,6 +6,7 @@ package com.xiaoju.basetech.util;
  * @time: 2019/6/20 4:28 PM
  */
 
+import com.xiaoju.basetech.entity.GitAuth;
 import org.eclipse.jgit.api.Git;
 
 import java.io.File;
@@ -19,6 +20,7 @@ import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 import org.eclipse.jgit.util.FS;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -28,16 +30,18 @@ import java.nio.file.Paths;
 public class GitHandler {
     static final Logger logger = LoggerFactory.getLogger(GitHandler.class);
 
-    @Value(value = "${gitlab.username}")
-    private  String username;
-
-    @Value(value = "${gitlab.password}")
-    private  String password;
+//    @Value(value = "${gitlab.username}")
+//    private  String username;
+//
+//    @Value(value = "${gitlab.password}")
+//    private  String password;
+    @Autowired
+    private GitAuth gitAuth;
 
     public Git cloneRepository(String gitUrl, String codePath, String commitId) throws GitAPIException {
         Git git = Git.cloneRepository()
                 .setURI(gitUrl)
-                .setCredentialsProvider(new UsernamePasswordCredentialsProvider(username, password))
+                .setCredentialsProvider(new UsernamePasswordCredentialsProvider(gitAuth.getGitUserName(), gitAuth.getGitPassword()))
                 .setDirectory(new File(codePath))
                 .setBranch(commitId)
                 .call();

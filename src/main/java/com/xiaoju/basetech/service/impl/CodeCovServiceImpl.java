@@ -67,6 +67,9 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Autowired
     private ReportParser reportParser;
 
+    @Autowired
+    private GitAuth gitAuth;
+
     /**
      * 新增单元覆盖率增量覆盖率任务
      *
@@ -276,6 +279,8 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Override
     public void triggerEnvCov(EnvCoverRequest envCoverRequest) {
         try {
+            gitAuth.setGitUserName(envCoverRequest.getGitUserName());
+            gitAuth.setGitPassword(envCoverRequest.getGitPassword());
             CoverageReportEntity coverageReport = new CoverageReportEntity();
             coverageReport.setFrom(Constants.CoverageFrom.ENV.val());
             coverageReport.setEnvType("");
