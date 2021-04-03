@@ -309,12 +309,14 @@ public class CodeCovServiceImpl implements CodeCovService {
             coverageReportDao.insertCoverageReportById(coverageReport);
             deployInfoDao.insertDeployId(envCoverRequest.getUuid(), envCoverRequest.getAddress(), envCoverRequest.getPort());
             new Thread(() -> {
+                //克隆代码
                 cloneAndCompileCode(coverageReport);
                 if (coverageReport.getRequestStatus() != Constants.JobStatus.COMPILE_DONE.val()) {
                     log.info("{}计算覆盖率具体步骤...编译失败uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
                     return;
                 }
                 if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
+                    //计算增量代码文件
                     calculateDeployDiffMethods(coverageReport);
                     if (coverageReport.getRequestStatus() != Constants.JobStatus.DIFF_METHOD_DONE.val()) {
                         log.info("{}计算覆盖率具体步骤...计算增量代码失败，uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());

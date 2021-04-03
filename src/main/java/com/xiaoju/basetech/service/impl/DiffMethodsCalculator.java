@@ -23,6 +23,7 @@ public class DiffMethodsCalculator {
     public void executeDiffMethods(CoverageReportEntity coverageReport) {
         StringBuffer diffFile = new StringBuffer();
         long s = System.currentTimeMillis();
+        //获取增量代码文件map
         HashMap map = JDiffFiles.diffMethodsListNew(coverageReport);
         if (!CollectionUtils.isEmpty(map)) {
             Iterator<Map.Entry<String, String>> iterator = map.entrySet().iterator();
