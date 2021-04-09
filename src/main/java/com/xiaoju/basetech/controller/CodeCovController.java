@@ -74,7 +74,10 @@ public class CodeCovController {
      */
     @RequestMapping(value = "/getEnvCoverResult", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
     @ResponseBody
-    public HttpResult<CoverResult> getEnvCoverResult(@RequestParam(value = "uuid") String uuid) {
+    public HttpResult<CoverResult> getEnvCoverResult(HttpServletRequest request ,@RequestParam(value = "uuid") String uuid) {
+        if(jacocoToken==request.getHeader("token").toLowerCase()){
+            return HttpResult.fail();
+        }
         return HttpResult.success(codeCovService.getCoverResult(uuid));
 
     }
