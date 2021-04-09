@@ -35,6 +35,9 @@ public class GitHandler {
 //
 //    @Value(value = "${gitlab.password}")
 //    private  String password;
+    @Value(value = "${gitlab.token}")
+    private String accessToken;
+
     @Autowired
     private GitAuth gitAuth;
 
@@ -75,5 +78,11 @@ public class GitHandler {
         }
     }
 
-
+    //token方式下载代码
+    public int cloneByToken(String gitUrl, String localPath, String branch) throws Exception {
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("git clone -b ").append(branch).append(" https://").append(accessToken).append(gitUrl.replace("https://","@")).append(" ").append(localPath);
+        System.out.println("stringBuilder is " + stringBuilder);
+        return CmdExecutor.executeCmd(new String[]{stringBuilder.toString()},600000L);
+    }
 }
