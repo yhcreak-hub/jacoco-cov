@@ -350,7 +350,13 @@ public class CodeCovServiceImpl implements CodeCovService {
         try {
             int exitCode = CmdExecutor.executeCmd(new String[]{"cd " + coverageReport.getNowLocalPath() + "&&java -jar " +
                     JACOCO_PATH + " dump --address " + deployInfoEntity.getAddress() + " --port " +
-                    deployInfoEntity.getPort() + " --destfile ./jacoco.exec"}, CMD_TIMEOUT);
+                    deployInfoEntity.getPort() + " --destfile ./newjacoco.exec"}, CMD_TIMEOUT);
+            //判断是否有上个版本的jacoco.exec文件，有则与新的合并
+            if(new File(coverageReport.getNowLocalPath()+"/jacoco.exec").exists()){
+                int eCode = CmdExecutor.executeCmd(new String[]{"java -jar "+ JACOCO_PATH + " merge "+deployInfoEntity.getCodePath()+"/newjacoco.exec "+deployInfoEntity.getCodePath()+"/jacoco.exec --destfile  "+deployInfoEntity.getCodePath()+"/newjacoco.exec"},CMD_TIMEOUT);
+            }
+            //修改newjacoco.exec 为jacoco.exec，后面的需求调用
+            int e2Code = CmdExecutor.executeCmd(new String[]{"cd " + coverageReport.getNowLocalPath() + "&&mv newjacoco.exec jacoco.exec"},CMD_TIMEOUT);
 
             if (exitCode == 0) {
                 CmdExecutor.executeCmd(new String[]{"rm -rf " + REPORT_PATH + coverageReport.getUuid()}, CMD_TIMEOUT);
