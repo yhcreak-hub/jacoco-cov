@@ -23,7 +23,10 @@
         #{uuid},
         #{address},
         #{port}
-        )
+        )ON DUPLICATE KEY UPDATE
+        `job_record_uuid`=#{uuid},
+        `address`=#{address},
+        `port`=#{port}
     </insert>
     <update id="updateDeployInfo" parameterType="com.xiaoju.basetech.entity.DeployInfoEntity">
         UPDATE diff_deploy_info

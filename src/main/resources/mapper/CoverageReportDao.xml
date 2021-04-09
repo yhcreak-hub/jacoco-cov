@@ -68,7 +68,18 @@
         #{coverageReportEntity.nowLocalPath},
         #{coverageReportEntity.baseLocalPath},
         #{coverageReportEntity.from}
-        )
+        )ON DUPLICATE KEY UPDATE
+        `job_record_uuid`=#{coverageReportEntity.uuid},
+        `request_status`=#{coverageReportEntity.requestStatus},
+        `type`=#{coverageReportEntity.type},
+        `giturl`=#{coverageReportEntity.gitUrl},
+        `err_msg`=#{coverageReportEntity.errMsg},
+        `sub_module`=#{coverageReportEntity.subModule},
+        `base_version`=#{coverageReportEntity.baseVersion},
+        `now_version`= #{coverageReportEntity.nowVersion},
+        `now_local_path` =#{coverageReportEntity.nowLocalPath},
+        `base_local_path`=#{coverageReportEntity.baseLocalPath},
+        `from`=#{coverageReportEntity.from}
     </insert>
 
 

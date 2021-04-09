@@ -39,6 +39,7 @@ import static com.xiaoju.basetech.util.Constants.*;
 public class CodeCovServiceImpl implements CodeCovService {
     private static final String JACOCO_PATH = System.getProperty("user.home") + "/super-jacoco//org.jacoco.cli-1.0.2-SNAPSHOT-nodeps.jar";
     private static final String COV_PATH = System.getProperty("user.home") + "/super-jacoco/cover/";
+    private static final String EXEC_PATH = System.getProperty("user.home") + "/super-jacoco/exec/";
     //普通命令超时时间是10分钟,600000L 143
     private static final Long CMD_TIMEOUT = 600000L;
 
@@ -342,6 +343,7 @@ public class CodeCovServiceImpl implements CodeCovService {
         String logFile = coverageReport.getLogFile().replace(LocalIpUtils.getTomcatBaseUrl() + "logs/", LOG_PATH);
         String uuid = coverageReport.getUuid();
         DeployInfoEntity deployInfoEntity = deployInfoDao.queryDeployId(uuid);
+        String execPath = EXEC_PATH+uuid;
         String reportName = "ManualDiffCoverage";
         if (coverageReport.getType() == 1) {
             reportName = "ManualCoverage";
@@ -350,18 +352,18 @@ public class CodeCovServiceImpl implements CodeCovService {
         try {
             int exitCode = CmdExecutor.executeCmd(new String[]{"cd " + coverageReport.getNowLocalPath() + "&&java -jar " +
                     JACOCO_PATH + " dump --address " + deployInfoEntity.getAddress() + " --port " +
-                    deployInfoEntity.getPort() + " --destfile ./newjacoco.exec"}, CMD_TIMEOUT);
+                    deployInfoEntity.getPort() + " --destfile "+execPath+"/newjacoco.exec"}, CMD_TIMEOUT);
             //判断是否有上个版本的jacoco.exec文件，有则与新的合并
-            if(new File(coverageReport.getNowLocalPath()+"/jacoco.exec").exists()){
-                int eCode = CmdExecutor.executeCmd(new String[]{"java -jar "+ JACOCO_PATH + " merge "+deployInfoEntity.getCodePath()+"/newjacoco.exec "+deployInfoEntity.getCodePath()+"/jacoco.exec --destfile  "+deployInfoEntity.getCodePath()+"/newjacoco.exec"},CMD_TIMEOUT);
+            if(new File(execPath+"/jacoco.exec").exists()){
+                int eCode = CmdExecutor.executeCmd(new String[]{"java -jar "+ JACOCO_PATH + " merge "+execPath+"/newjacoco.exec "+execPath+"/jacoco.exec --destfile  "+execPath+"/newjacoco.exec"},CMD_TIMEOUT);
             }
             //修改newjacoco.exec 为jacoco.exec，后面的需求调用
-            int e2Code = CmdExecutor.executeCmd(new String[]{"cd " + coverageReport.getNowLocalPath() + "&&mv newjacoco.exec jacoco.exec"},CMD_TIMEOUT);
+            int e2Code = CmdExecutor.executeCmd(new String[]{"cd " + execPath + "&&mv newjacoco.exec jacoco.exec"},CMD_TIMEOUT);
 
             if (exitCode == 0) {
-                CmdExecutor.executeCmd(new String[]{"rm -rf " + REPORT_PATH + coverageReport.getUuid()}, CMD_TIMEOUT);
+                CmdExecutor.executeCmd(new String[]{"rm -rf " + REPORT_PATH + uuid}, CMD_TIMEOUT);
                 String[] moduleList = deployInfoEntity.getChildModules().split(",");
-                StringBuilder builder = new StringBuilder("java -jar " + JACOCO_PATH + " report " + deployInfoEntity.getCodePath() + "/jacoco.exec ");
+                StringBuilder builder = new StringBuilder("java -jar " + JACOCO_PATH + " report " + execPath + "/jacoco.exec ");
                 // 单模块的时候没有moduleList
                 if (moduleList.length == 0) {
                     builder.append("--sourcefiles ./src/main/java/ ");
@@ -404,9 +406,9 @@ public class CodeCovServiceImpl implements CodeCovService {
                             }
                         }
                         // 复制report报告
-                        String[] cppCmd = new String[]{"cp -rf " + reportFile.getParent() + " " + REPORT_PATH + coverageReport.getUuid() + "/"};
+                        String[] cppCmd = new String[]{"cp -rf " + reportFile.getParent() + " " + REPORT_PATH + uuid + "/"};
                         CmdExecutor.executeCmd(cppCmd, CMD_TIMEOUT);
-                        coverageReport.setReportUrl(LocalIpUtils.getTomcatBaseUrl() + coverageReport.getUuid() + "/index.html");
+                        coverageReport.setReportUrl(LocalIpUtils.getTomcatBaseUrl() + uuid + "/index.html");
                         coverageReport.setRequestStatus(Constants.JobStatus.SUCCESS.val());
                         coverageReport.setLineCoverage(lineCoverage);
                         coverageReport.setBranchCoverage(branchCoverage);
@@ -423,7 +425,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                     ArrayList<String> childReportList = new ArrayList<>();
                     for (String module : moduleList) {
                         if(""!=module) {
-                            StringBuilder buildertmp = new StringBuilder("java -jar " + JACOCO_PATH + " report ./jacoco.exec");
+                            StringBuilder buildertmp = new StringBuilder("java -jar " + JACOCO_PATH + " report "+execPath+"/jacoco.exec");
                             buildertmp.append(" --sourcefiles ./" + module + "/src/main/java/");
                             buildertmp.append(" --classfiles ./" + module + "/target/classes/com/");
                             if (!StringUtils.isEmpty(coverageReport.getDiffMethod())) {
@@ -438,14 +440,14 @@ public class CodeCovServiceImpl implements CodeCovService {
                     }
                     if (littleExitCode == 0) {
                         // 合并
-                        CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&cp -rf jacocoreport " + REPORT_PATH + coverageReport.getUuid() + "/"}, CMD_TIMEOUT);
-                        Integer[] result = MergeReportHtml.mergeHtml(childReportList, REPORT_PATH + coverageReport.getUuid() + "/index.html");
+                        CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&cp -rf jacocoreport " + REPORT_PATH + uuid + "/"}, CMD_TIMEOUT);
+                        Integer[] result = MergeReportHtml.mergeHtml(childReportList, REPORT_PATH + uuid + "/index.html");
 
                         if (result[0] > 0) {
-                            coverageReport.setReportUrl(LocalIpUtils.getTomcatBaseUrl() + coverageReport.getUuid() + "/index.html");
+                            coverageReport.setReportUrl(LocalIpUtils.getTomcatBaseUrl() + uuid + "/index.html");
                             coverageReport.setRequestStatus(Constants.JobStatus.SUCCESS.val());
                             FileUtil.cleanDir(new File(coverageReport.getNowLocalPath()).getParent());
-                            CmdExecutor.executeCmd(new String[]{"cp -r " + JACOCO_RESOURE_PATH + " " + REPORT_PATH + coverageReport.getUuid()}, CMD_TIMEOUT);
+                            CmdExecutor.executeCmd(new String[]{"cp -r " + JACOCO_RESOURE_PATH + " " + REPORT_PATH + uuid}, CMD_TIMEOUT);
                             coverageReport.setLineCoverage(Double.valueOf(result[2]));
                             coverageReport.setBranchCoverage(Double.valueOf(result[1]));
                             return;
@@ -462,15 +464,15 @@ public class CodeCovServiceImpl implements CodeCovService {
             } else {
                 coverageReport.setErrMsg("获取jacoco.exec 文件失败");
                 coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
-                log.error("uuid={}", coverageReport.getUuid(), coverageReport.getErrMsg());
+                log.error("uuid={}", uuid, coverageReport.getErrMsg());
                 FileUtil.cleanDir(new File(coverageReport.getNowLocalPath()).getParent());
             }
         } catch (java.util.concurrent.TimeoutException e) {
-            log.error("uuid={}获取超时", coverageReport.getUuid());
+            log.error("uuid={}获取超时", uuid);
         } catch (Exception e) {
             coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
             coverageReport.setErrMsg("获取jacoco.exec 文件发生未知错误");
-            log.error("uuid={}获取jacoco.exec 文件发生未知错误", coverageReport.getUuid(), e);
+            log.error("uuid={}获取jacoco.exec 文件发生未知错误", uuid, e);
             log.error("uuid={}", coverageReport.getUuid(), coverageReport.getErrMsg());
         } finally {
             coverageReportDao.updateCoverageReportByReport(coverageReport);
