@@ -43,11 +43,13 @@ public class CodeCloneExecutor {
             }
             String gitUrl = coverageReport.getGitUrl();
             log.info("uuid {}开始下载代码...", uuid);
-            gitHandler.cloneRepository(gitUrl, nowLocalPath, coverageReport.getNowVersion());
+//            gitHandler.cloneRepository(gitUrl, nowLocalPath, coverageReport.getNowVersion());
+            gitHandler.cloneByToken(gitUrl,nowLocalPath,coverageReport.getNowVersion());
             if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
                 String baseLocalPath = CODE_ROOT + uuid + "/" + coverageReport.getBaseVersion().replace("/", "_");
                 coverageReport.setBaseLocalPath(baseLocalPath);
-                gitHandler.cloneRepository(gitUrl, baseLocalPath, coverageReport.getBaseVersion());
+//                gitHandler.cloneRepository(gitUrl, baseLocalPath, coverageReport.getBaseVersion());
+                gitHandler.cloneByToken(gitUrl, baseLocalPath, coverageReport.getBaseVersion());
             }
             log.info("uuid {}完成下载代码...", uuid);
             coverageReport.setRequestStatus(Constants.JobStatus.CLONE_DONE.val());
