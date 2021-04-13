@@ -59,7 +59,7 @@ public class CodeCovController {
     @RequestMapping(value = "/triggerEnvCov", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
     @ResponseBody
     public HttpResult<String> triggerEnvCov(HttpServletRequest request , @RequestBody EnvCoverRequest envCoverRequest){
-        if(!jacocoToken.equals(request.getHeader("token").toLowerCase())){
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
             return HttpResult.permissionForbidden();
         }
         codeCovService.triggerEnvCov(envCoverRequest);
@@ -75,7 +75,7 @@ public class CodeCovController {
     @RequestMapping(value = "/getEnvCoverResult", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
     @ResponseBody
     public HttpResult<CoverResult> getEnvCoverResult(HttpServletRequest request ,@RequestParam(value = "uuid") String uuid) {
-        if(!jacocoToken.equals(request.getHeader("token").toLowerCase())){
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
             return HttpResult.permissionForbidden();
         }
         return HttpResult.success(codeCovService.getCoverResult(uuid));
