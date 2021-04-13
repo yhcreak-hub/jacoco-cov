@@ -3,7 +3,7 @@ package com.xiaoju.basetech.controller;
 
 import com.xiaoju.basetech.entity.*;
 import com.xiaoju.basetech.service.CodeCovService;
-import net.sf.json.JSONObject;
+import com.xiaoju.basetech.util.LocalIpUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
@@ -58,12 +58,12 @@ public class CodeCovController {
      */
     @RequestMapping(value = "/triggerEnvCov", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
     @ResponseBody
-    public HttpResult<Boolean> triggerEnvCov(HttpServletRequest request , @RequestBody EnvCoverRequest envCoverRequest){
-        if(jacocoToken==request.getHeader("token").toLowerCase()){
-            return HttpResult.fail();
+    public HttpResult<String> triggerEnvCov(HttpServletRequest request , @RequestBody EnvCoverRequest envCoverRequest){
+        if(!jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            return HttpResult.permissionForbidden();
         }
         codeCovService.triggerEnvCov(envCoverRequest);
-        return HttpResult.success();
+        return HttpResult.success(LocalIpUtils.getTomcatBaseUrl()+"logs/" + envCoverRequest.getUuid() + ".log");
     }
 
     /**
@@ -75,8 +75,8 @@ public class CodeCovController {
     @RequestMapping(value = "/getEnvCoverResult", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
     @ResponseBody
     public HttpResult<CoverResult> getEnvCoverResult(HttpServletRequest request ,@RequestParam(value = "uuid") String uuid) {
-        if(jacocoToken==request.getHeader("token").toLowerCase()){
-            return HttpResult.fail();
+        if(!jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            return HttpResult.permissionForbidden();
         }
         return HttpResult.success(codeCovService.getCoverResult(uuid));
 

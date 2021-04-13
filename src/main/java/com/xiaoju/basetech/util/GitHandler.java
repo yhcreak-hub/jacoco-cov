@@ -6,7 +6,9 @@ package com.xiaoju.basetech.util;
  * @time: 2019/6/20 4:28 PM
  */
 
+import com.jayway.jsonpath.JsonPath;
 import com.xiaoju.basetech.entity.GitAuth;
+import com.xiaoju.basetech.entity.GitLabEntity;
 import org.eclipse.jgit.api.Git;
 
 import java.io.File;
@@ -38,8 +40,14 @@ public class GitHandler {
     @Value(value = "${gitlab.token}")
     private String accessToken;
 
+    @Value(value = "${ppms.url}")
+    private String ppmsUrl;
+
     @Autowired
     private GitAuth gitAuth;
+
+    @Autowired
+    private GitLabEntity gitLabEntity;
 
     public Git cloneRepository(String gitUrl, String codePath, String commitId) throws GitAPIException {
         Git git = Git.cloneRepository()
@@ -81,8 +89,18 @@ public class GitHandler {
     //token方式下载代码
     public int cloneByToken(String gitUrl, String localPath, String branch) throws Exception {
         StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append("git clone -b ").append(branch).append(" https://").append(accessToken).append(gitUrl.replace("https://","@")).append(" ").append(localPath);
+        if(gitUrl.startsWith("https")){
+            stringBuilder.append("git clone -b ").append(branch).append(" https://").append(accessToken).append(gitUrl.replace("https://","@")).append(" ").append(localPath);
+        }else if(gitUrl.startsWith("git@"))
+            stringBuilder.append("git clone -b ").append(branch).append(" https://").append(accessToken).append(gitUrl.replace("git@","@").replace(":","/")).append(" ").append(localPath);
         System.out.println("stringBuilder is " + stringBuilder);
         return CmdExecutor.executeCmd(new String[]{stringBuilder.toString()},600000L);
     }
+
+    //根据应用名获取git全路径
+    public GitLabEntity  getGitLabInfo(String serviceName){
+        String gitUrl = HttpUtils.get(ppmsUrl + "/api/appsystem/fetchdetail"+"?query=" + serviceName + "&teamId=0");
+        gitLabEntity.setGitSSHurl(JsonPath.read(gitUrl,"$.data.items[0].gitUrl"));
+        return gitLabEntity;
+}
 }

@@ -45,6 +45,18 @@ public class HttpResult<T> {
         return build(ErrorCode.FAIL);
     }
 
+    public static <T> HttpResult<T> permissionForbidden() {
+        return build(ErrorCode.PERMISSION_FORBIDDEN.getCode(), ErrorCode.PERMISSION_FORBIDDEN.getMsg());
+    }
+
+    public static <T> HttpResult<T> invalidParameter() {
+        return build(ErrorCode.INVALID_PARAMETER.getCode(), ErrorCode.INVALID_PARAMETER.getMsg());
+    }
+
+    public static <T> HttpResult<T> serverException() {
+        return build(ErrorCode.SERVER_EXCEPTION.getCode(), ErrorCode.SERVER_EXCEPTION.getMsg());
+    }
+
     public static <T> HttpResult<T> build(T data) {
         return build(ErrorCode.SUCCESS, data);
     }

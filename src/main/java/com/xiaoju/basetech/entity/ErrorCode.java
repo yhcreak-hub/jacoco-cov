@@ -4,8 +4,10 @@ import org.apache.commons.lang3.StringUtils;
 
 public enum ErrorCode {
     SUCCESS(200, "success"),
-    FAIL(-1, "fail");
-
+    FAIL(-1, "fail"),
+    PERMISSION_FORBIDDEN(10001, "权限不足"),
+    INVALID_PARAMETER(10002, "无效的参数"),
+    SERVER_EXCEPTION(10003, "服务异常");
 
     private int code;
     private String msg;

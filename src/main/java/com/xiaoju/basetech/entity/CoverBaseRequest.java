@@ -21,8 +21,10 @@ public class CoverBaseRequest {
     @NotBlank(message = "uuid不能为空")
     private String uuid;
 
-    @NotBlank(message = "gitUrl不能为空")
+//    @NotBlank(message = "gitUrl不能为空")
     private String gitUrl;
+
+    private String serviceName;
 
     //@NotBlank(message = "baseVersion不能为空")
     private String baseVersion="master";

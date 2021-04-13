@@ -71,6 +71,9 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Autowired
     private GitAuth gitAuth;
 
+    @Autowired
+    private GitHandler gitHandler;
+
     /**
      * 新增单元覆盖率增量覆盖率任务
      *
@@ -280,13 +283,16 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Override
     public void triggerEnvCov(EnvCoverRequest envCoverRequest) {
         try {
-            gitAuth.setGitUserName(envCoverRequest.getGitUserName());
-            gitAuth.setGitPassword(envCoverRequest.getGitPassword());
             CoverageReportEntity coverageReport = new CoverageReportEntity();
             coverageReport.setFrom(Constants.CoverageFrom.ENV.val());
             coverageReport.setEnvType("");
             coverageReport.setUuid(envCoverRequest.getUuid());
-            coverageReport.setGitUrl(envCoverRequest.getGitUrl());
+            if(null!=envCoverRequest.getGitUrl() && !"".equals(envCoverRequest.getGitUrl())){
+                coverageReport.setGitUrl(envCoverRequest.getGitUrl());
+            }else if(null!=envCoverRequest.getServiceName() && !"".equals(envCoverRequest.getServiceName())){
+                coverageReport.setGitUrl(gitHandler.getGitLabInfo(envCoverRequest.getServiceName()).getGitSSHurl());
+            }else
+                throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),"参数错误gitUrl or serviceName");
             coverageReport.setNowVersion(envCoverRequest.getNowVersion());
             coverageReport.setType(envCoverRequest.getType());
 
