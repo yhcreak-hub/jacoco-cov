@@ -58,7 +58,16 @@ public final class HttpUtils {
         return doExecute(httpPost);
     }
 
-    public static String postJsonArray(String url, List<Object> list) {
+    public static String postJsonArray(String url, Object object) {
+        HttpPost httpPost = new HttpPost(url);
+        String jsonString = JsonUtils.toJsonString(object);
+        StringEntity stringEntity = new StringEntity(jsonString, CHARSET);
+        stringEntity.setContentType(CONTENT_TYPE_JSON);
+        httpPost.setEntity(stringEntity);
+        return doExecute(httpPost);
+    }
+
+    public static String postJsonArrayList(String url, List<Object> list) {
         HttpPost httpPost = new HttpPost(url);
         String jsonString = JsonUtils.toJsonString(list);
         StringEntity stringEntity = new StringEntity(jsonString, CHARSET);

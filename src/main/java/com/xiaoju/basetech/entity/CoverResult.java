@@ -13,6 +13,7 @@ public class CoverResult {
     /**
      * -1、失败;1、成功；0、进行中
      */
+    private String uuid;
     private int coverStatus;
     public String reportUrl;
     private double lineCoverage;

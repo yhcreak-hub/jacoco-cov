@@ -15,6 +15,7 @@ import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -24,6 +25,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import static com.xiaoju.basetech.util.Constants.*;
@@ -74,6 +76,11 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Autowired
     private GitHandler gitHandler;
 
+    @Value(value = "${magic.getCoverageDetails}")
+    private String magicGetCoverageDetails;
+
+    @Autowired
+    private CodeCovService codeCovService;
     /**
      * 新增单元覆盖率增量覆盖率任务
      *
@@ -115,6 +122,7 @@ public class CodeCovServiceImpl implements CodeCovService {
 
         CoverageReportEntity coverageReport = coverageReportDao.queryCoverageReportByUuid(uuid);
         CoverResult result = new CoverResult();
+        result.setUuid(uuid);
         if (coverageReport == null) {
             result.setCoverStatus(-1);
             result.setLineCoverage(-1);
@@ -331,6 +339,8 @@ public class CodeCovServiceImpl implements CodeCovService {
                     }
                 }
                 calculateEnvCov(coverageReport);
+                //调用magic接口，返回覆盖率信息
+                HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
             }).start();
         } catch (Exception e) {
             throw new ResponseException(e.getMessage());
