@@ -28,6 +28,10 @@ public class CoverageReportEntity {
     private String reportUrl = "";
     private Double lineCoverage = (double) -1;
     private Double branchCoverage = (double) -1;
+    private Double insCoverage = (double) -1;
+    private Double cxtyCoverage = (double) -1;
+    private Double classCoverage = (double) -1;
+    private Double methodCoverage = (double) -1;
     private Date createTime;
     private Date updateTime;
     private String nowLocalPath = "";
@@ -38,5 +42,5 @@ public class CoverageReportEntity {
     private String reportFile;
     private Integer from;
     private String logFile = "";
-    
+
 }

@@ -18,6 +18,10 @@ public class CoverResult {
     public String reportUrl;
     private double lineCoverage;
     private double branchCoverage;
+    private double cxtyCoverage;
+    private double classCoverage;
+    private double methodCoverage;
+    private double insCoverage;
     private String errMsg;
     private String logFile;
 

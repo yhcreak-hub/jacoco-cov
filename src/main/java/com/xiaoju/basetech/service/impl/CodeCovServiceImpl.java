@@ -39,7 +39,7 @@ import static com.xiaoju.basetech.util.Constants.*;
 @Slf4j
 @Service
 public class CodeCovServiceImpl implements CodeCovService {
-    private static final String JACOCO_PATH = System.getProperty("user.home") + "/super-jacoco//org.jacoco.cli-1.0.2-SNAPSHOT-nodeps.jar";
+    private static final String JACOCO_PATH = System.getProperty("user.home") + "/super-jacoco/org.jacoco.cli-1.0.2-SNAPSHOT-nodeps.jar";
     private static final String COV_PATH = System.getProperty("user.home") + "/super-jacoco/cover/";
     private static final String EXEC_PATH = System.getProperty("user.home") + "/super-jacoco/exec/";
     //普通命令超时时间是10分钟,600000L 143
@@ -292,7 +292,10 @@ public class CodeCovServiceImpl implements CodeCovService {
     public void triggerEnvCov(EnvCoverRequest envCoverRequest) {
         try {
             CoverageReportEntity coverageReport = new CoverageReportEntity();
-            coverageReport.setFrom(Constants.CoverageFrom.ENV.val());
+            if(null==envCoverRequest.getSourceCode() || envCoverRequest.getSourceCode().equals("magic")){
+                coverageReport.setFrom(CoverageFrom.MAGIC.val());
+            }else
+                coverageReport.setFrom(CoverageFrom.ENV.val());
             coverageReport.setEnvType("");
             coverageReport.setUuid(envCoverRequest.getUuid());
             if(null!=envCoverRequest.getGitUrl() && !"".equals(envCoverRequest.getGitUrl())){
@@ -340,7 +343,9 @@ public class CodeCovServiceImpl implements CodeCovService {
                 }
                 calculateEnvCov(coverageReport);
                 //调用magic接口，返回覆盖率信息
-                HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
+                if(envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
+                    HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
+                }
             }).start();
         } catch (Exception e) {
             throw new ResponseException(e.getMessage());
@@ -388,8 +393,12 @@ public class CodeCovServiceImpl implements CodeCovService {
                     // 多模块
                     for (String module : moduleList) {
                         if(""!=module) {
-                            builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
-                            builder.append("--classfiles ./" + module + "/target/classes/com/ ");
+                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/src/main/java/").exists()){
+                                builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
+                            }
+                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/").exists()){
+                                builder.append("--classfiles ./" + module + "/target/classes/com/ ");
+                            }
                         }
                     }
                 }
@@ -408,17 +417,36 @@ public class CodeCovServiceImpl implements CodeCovService {
                         Elements lineCtr1 = doc.getElementById("coveragetable").getElementsByTag("tfoot").first().getElementsByClass("ctr1");
                         Elements lineCtr2 = doc.getElementById("coveragetable").getElementsByTag("tfoot").first().getElementsByClass("ctr2");
                         double lineCoverage = 100;
+                        double cxtyCoverage = 100;
+                        double classCoverage = 100;
+                        double methodCoverage = 100;
                         double branchCoverage = 100;
+                        double insCoverage = 100;
                         // 以上这里初始化都换成了1
                         if (doc != null && bars != null) {
                             float lineNumerator = Float.valueOf(lineCtr1.get(1).text().replace(",", ""));
                             float lineDenominator = Float.valueOf(lineCtr2.get(3).text().replace(",", ""));
                             lineCoverage = (lineDenominator - lineNumerator) / lineDenominator * 100;
+                            float cxtyNumerator = Float.valueOf(lineCtr1.get(0).text().replace(",", ""));
+                            float cxtyDenominator = Float.valueOf(lineCtr2.get(2).text().replace(",", ""));
+                            cxtyCoverage = (cxtyDenominator - cxtyNumerator) / lineDenominator * 100;
+                            float classNumerator = Float.valueOf(lineCtr1.get(3).text().replace(",", ""));
+                            float classDenominator = Float.valueOf(lineCtr2.get(5).text().replace(",", ""));
+                            classCoverage = (classDenominator - classNumerator) / lineDenominator * 100;
+                            float methodNumerator = Float.valueOf(lineCtr1.get(2).text().replace(",", ""));
+                            float methodDenominator = Float.valueOf(lineCtr2.get(4).text().replace(",", ""));
+                            methodCoverage = (methodDenominator - methodNumerator) / methodDenominator * 100;
                             String[] branch = bars.get(1).text().split(" of ");
                             float branchNumerator = Float.valueOf(branch[0].replace(",", ""));
                             float branchDenominator = Float.valueOf(branch[1].replace(",", ""));
                             if (branchDenominator > 0.0) {
                                 branchCoverage = (branchDenominator - branchNumerator) / branchDenominator * 100;
+                            }
+                            String[] ins = bars.get(0).text().split(" of ");
+                            float insNumerator = Float.valueOf(ins[0].replace(",", ""));
+                            float insDenominator = Float.valueOf(ins[1].replace(",", ""));
+                            if (insDenominator > 0.0) {
+                                insCoverage = (insDenominator - insNumerator) / insDenominator * 100;
                             }
                         }
                         // 复制report报告
@@ -428,6 +456,10 @@ public class CodeCovServiceImpl implements CodeCovService {
                         coverageReport.setRequestStatus(Constants.JobStatus.SUCCESS.val());
                         coverageReport.setLineCoverage(lineCoverage);
                         coverageReport.setBranchCoverage(branchCoverage);
+                        coverageReport.setCxtyCoverage(cxtyCoverage);
+                        coverageReport.setClassCoverage(classCoverage);
+                        coverageReport.setMethodCoverage(methodCoverage);
+                        coverageReport.setInsCoverage(insCoverage);
                         return;
                     } catch (Exception e) {
                         coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
@@ -442,19 +474,23 @@ public class CodeCovServiceImpl implements CodeCovService {
                     for (String module : moduleList) {
                         if(""!=module) {
                             StringBuilder buildertmp = new StringBuilder("java -jar " + JACOCO_PATH + " report "+execPath+"/jacoco.exec");
-                            buildertmp.append(" --sourcefiles ./" + module + "/src/main/java/");
-                            buildertmp.append(" --classfiles ./" + module + "/target/classes/com/");
+                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/src/main/java/").exists()){
+                                builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
+                            }
+                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/").exists()){
+                                builder.append("--classfiles ./" + module + "/target/classes/com/ ");
+                            }
                             if (!StringUtils.isEmpty(coverageReport.getDiffMethod())) {
                                 builder.append("--diffFile " + coverageReport.getDiffMethod());
                             }
                             buildertmp.append(" --html jacocoreport/" + module + " --encoding utf-8 --name " + reportName + ">>" + logFile);
-                            littleExitCode += CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&" + buildertmp.toString()}, CMD_TIMEOUT);
-                            if (littleExitCode == 0) {
+//                            littleExitCode += CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&" + buildertmp.toString()}, CMD_TIMEOUT);
+                            if (CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&" + buildertmp.toString()}, CMD_TIMEOUT) == 0) {
                                 childReportList.add(deployInfoEntity.getCodePath() + "/jacocoreport/" + module + "/index.html");
                             }
                         }
                     }
-                    if (littleExitCode == 0) {
+//                    if (littleExitCode == 0) {
                         // 合并
                         CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&cp -rf jacocoreport " + REPORT_PATH + uuid + "/"}, CMD_TIMEOUT);
                         Integer[] result = MergeReportHtml.mergeHtml(childReportList, REPORT_PATH + uuid + "/index.html");
@@ -466,16 +502,20 @@ public class CodeCovServiceImpl implements CodeCovService {
                             CmdExecutor.executeCmd(new String[]{"cp -r " + JACOCO_RESOURE_PATH + " " + REPORT_PATH + uuid}, CMD_TIMEOUT);
                             coverageReport.setLineCoverage(Double.valueOf(result[2]));
                             coverageReport.setBranchCoverage(Double.valueOf(result[1]));
+                            coverageReport.setCxtyCoverage(Double.valueOf(result[3]));
+                            coverageReport.setClassCoverage(Double.valueOf(result[4]));
+                            coverageReport.setMethodCoverage(Double.valueOf(result[5]));
+                            coverageReport.setInsCoverage(Double.valueOf(result[6]));
                             return;
                         } else {
                             coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
                             coverageReport.setErrMsg("生成jacoco报告失败 ");
                         }
-                    } else {
-                        // 生成报告错误
-                        coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
-                        coverageReport.setErrMsg("生成jacoco报告失败");
-                    }
+//                    } else {
+//                        // 生成报告错误
+//                        coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
+//                        coverageReport.setErrMsg("生成jacoco报告失败");
+//                    }
                 }
             } else {
                 coverageReport.setErrMsg("获取jacoco.exec 文件失败");

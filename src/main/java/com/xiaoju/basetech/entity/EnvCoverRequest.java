@@ -14,5 +14,6 @@ public class EnvCoverRequest extends CoverBaseRequest{
     private int port;
     private String gitUserName;
     private String gitPassword;
+    private String sourceCode;
 
 }

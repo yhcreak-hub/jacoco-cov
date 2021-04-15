@@ -123,7 +123,8 @@ public class Constants {
 
     public enum CoverageFrom {
         UNIT(1, "单元测试"),
-        ENV(2, "环境部署");
+        ENV(2, "环境部署"),
+        MAGIC(3,"Magic调用");
         private int value;
         private String desc;
 

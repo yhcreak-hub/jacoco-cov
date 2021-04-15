@@ -17,10 +17,15 @@ import java.util.ArrayList;
  */
 public class MergeReportHtml {
     public static Integer[] mergeHtml(ArrayList<String> fileList, String destFile) {
-        Integer[] result=new Integer[3];
+        Integer[] result=new Integer[7];
         result[0]=0;
         result[1]=-1;
         result[2]=-1;
+        result[3]=-1;
+        result[4]=-1;
+        result[5]=-1;
+        result[6]=-1;
+
         String htmlSchema = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
                 "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\n" +
                 "<html xmlns=\"http://www.w3.org/1999/xhtml\" lang=\"en\">\n" +
@@ -140,6 +145,10 @@ public class MergeReportHtml {
             result[0]=1;
             result[1]=(array[5]-array[4])*100/array[5];
             result[2]=(array[10]-array[9])*100/array[10];
+            result[3]=(array[8]-array[7])*100/array[8];
+            result[4]=(array[14]-array[13])*100/array[14];
+            result[5]=(array[12]-array[11])*100/array[12];
+            result[6]=(array[2]-array[1])*100/array[2];
         } catch (IOException e) {
             e.printStackTrace();
         }

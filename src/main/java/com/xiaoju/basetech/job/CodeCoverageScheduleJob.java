@@ -4,8 +4,10 @@ import com.xiaoju.basetech.dao.CoverageReportDao;
 import com.xiaoju.basetech.entity.CoverageReportEntity;
 import com.xiaoju.basetech.service.CodeCovService;
 import com.xiaoju.basetech.util.Constants;
+import com.xiaoju.basetech.util.HttpUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -32,6 +34,9 @@ public class CodeCoverageScheduleJob {
 
     @Autowired
     private CodeCovService codeCovService;
+
+    @Value(value = "${magic.getCoverageDetails}")
+    private String magicGetCoverageDetails;
 
 
     private SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd  HH:mm:ss");
@@ -119,6 +124,9 @@ public class CodeCoverageScheduleJob {
                         }
                     }
                     codeCovService.calculateEnvCov(o);
+                    if(o.getFrom().toString().equals("3")){
+                        HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(o.getUuid()));
+                    }
                     log.info("任务执行结束，uuid={}", o.getUuid());
                 } else {
                     log.info("任务已被领取，uuid={}", o.getUuid());
