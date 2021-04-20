@@ -2,6 +2,8 @@ package com.xiaoju.basetech.entity;
 
 import lombok.Data;
 
+import java.util.Date;
+
 /**
  * @description:
  * @author: gaoweiwei_v
@@ -15,6 +17,7 @@ public class CoverResult {
      */
     private String uuid;
     private int coverStatus;
+    private String type;
     public String reportUrl;
     private double lineCoverage;
     private double branchCoverage;
@@ -24,5 +27,7 @@ public class CoverResult {
     private double insCoverage;
     private String errMsg;
     private String logFile;
+    private Date createTime;
+    private Date updateTime;
 
 }

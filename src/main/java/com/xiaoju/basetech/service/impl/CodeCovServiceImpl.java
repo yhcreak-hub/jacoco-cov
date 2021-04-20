@@ -143,6 +143,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                 result.setErrMsg("统计失败:" + coverageReport.getErrMsg());
                 result.setBranchCoverage(-1);
                 result.setLineCoverage(-1);
+                result.setReportUrl(coverageReport.getReportUrl());
             } else {
                 result.setCoverStatus(1);
             }
@@ -315,8 +316,6 @@ public class CodeCovServiceImpl implements CodeCovService {
             }
 
             if (envCoverRequest.getBaseVersion().equals(envCoverRequest.getNowVersion()) && envCoverRequest.getType() == Constants.ReportType.DIFF.val()) {
-                coverageReport.setBranchCoverage((double) 100);
-                coverageReport.setLineCoverage((double) 100);
                 coverageReport.setRequestStatus(Constants.JobStatus.NODIFF.val());
                 coverageReport.setErrMsg("没有增量方法");
                 coverageReportDao.insertCoverageReportById(coverageReport);
@@ -343,8 +342,9 @@ public class CodeCovServiceImpl implements CodeCovService {
                 }
                 calculateEnvCov(coverageReport);
                 //调用magic接口，返回覆盖率信息
-                if(envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
+                if(null != envCoverRequest.getSourceCode() &&envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
                     HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
+                    return;
                 }
             }).start();
         } catch (Exception e) {
@@ -429,10 +429,10 @@ public class CodeCovServiceImpl implements CodeCovService {
                             lineCoverage = (lineDenominator - lineNumerator) / lineDenominator * 100;
                             float cxtyNumerator = Float.valueOf(lineCtr1.get(0).text().replace(",", ""));
                             float cxtyDenominator = Float.valueOf(lineCtr2.get(2).text().replace(",", ""));
-                            cxtyCoverage = (cxtyDenominator - cxtyNumerator) / lineDenominator * 100;
+                            cxtyCoverage = (cxtyDenominator - cxtyNumerator) / cxtyDenominator * 100;
                             float classNumerator = Float.valueOf(lineCtr1.get(3).text().replace(",", ""));
                             float classDenominator = Float.valueOf(lineCtr2.get(5).text().replace(",", ""));
-                            classCoverage = (classDenominator - classNumerator) / lineDenominator * 100;
+                            classCoverage = (classDenominator - classNumerator) / classDenominator * 100;
                             float methodNumerator = Float.valueOf(lineCtr1.get(2).text().replace(",", ""));
                             float methodDenominator = Float.valueOf(lineCtr2.get(4).text().replace(",", ""));
                             methodCoverage = (methodDenominator - methodNumerator) / methodDenominator * 100;
