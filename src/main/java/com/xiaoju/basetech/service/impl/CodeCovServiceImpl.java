@@ -293,7 +293,7 @@ public class CodeCovServiceImpl implements CodeCovService {
     public void triggerEnvCov(EnvCoverRequest envCoverRequest) {
         try {
             CoverageReportEntity coverageReport = new CoverageReportEntity();
-            if(null==envCoverRequest.getSourceCode() || envCoverRequest.getSourceCode().equals("magic")){
+            if(null!=envCoverRequest.getSourceCode() && envCoverRequest.getSourceCode().equals("magic")){
                 coverageReport.setFrom(CoverageFrom.MAGIC.val());
             }else
                 coverageReport.setFrom(CoverageFrom.ENV.val());
