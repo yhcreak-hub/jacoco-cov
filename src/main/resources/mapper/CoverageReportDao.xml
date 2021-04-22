@@ -21,8 +21,8 @@
         <result column="ins_coverage" property="insCoverage"/>
         <result column="now_local_path" property="nowLocalPath"/>
         <result column="base_local_path" property="baseLocalPath"/>
-        <result column="create_time" property="createTime"/>
-        <result column="update_time" property="updateTime"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
         <result column="from" property="from"/>
         <result column="log_file" property="logFile"/>
 
@@ -42,7 +42,7 @@
             </if>
         </where>
         AND `from`=#{from}
-        ORDER BY `update_time`
+        ORDER BY `gmt_modified`
         asc
         limit #{num}
     </select>
@@ -118,7 +118,7 @@
         `ins_coverage`=-1,
         `err_msg`='',
         `log_file`=''
-        WHERE `update_time`&lt; #{expireTime}
+        WHERE `gmt_modified`&lt; #{expireTime}
         AND `request_status`&gt;0
         AND `request_status`&lt;200
         AND `from`=1
@@ -141,7 +141,7 @@
         `diffmethod`=#{coverageReportEntity.diffMethod},
         `log_file`=#{coverageReportEntity.logFile},
         `now_local_path`=#{coverageReportEntity.nowLocalPath},
-        `update_time`=NOW()
+        `gmt_modified`=NOW()
         WHERE job_record_uuid=#{coverageReportEntity.uuid}
     </update>
     <update id="casUpdateStatusById">

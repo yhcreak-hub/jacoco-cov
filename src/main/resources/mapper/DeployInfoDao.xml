@@ -7,6 +7,8 @@
         <result column="port" property="port"/>
         <result column="code_path" property="codePath"/>
         <result column="child_modules" property="childModules"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
     </resultMap>
 
     <select id="queryDeployId" parameterType="java.lang.String" resultMap="deployInfoEntity">

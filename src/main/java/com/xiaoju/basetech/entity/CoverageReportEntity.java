@@ -32,8 +32,8 @@ public class CoverageReportEntity {
     private Double cxtyCoverage = (double) -1;
     private Double classCoverage = (double) -1;
     private Double methodCoverage = (double) -1;
-    private Date createTime;
-    private Date updateTime;
+    private Date gmtCreated;
+    private Date gmtModified;
     private String nowLocalPath = "";
     private String baseLocalPath = "";
     private String subModule = "";
