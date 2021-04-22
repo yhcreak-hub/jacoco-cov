@@ -11,7 +11,7 @@ import lombok.Data;
 public class EnvCoverRequest extends CoverBaseRequest{
 
     private String address;
-    private int port;
+    private int port = 9996;
     private String gitUserName;
     private String gitPassword;
     private String sourceCode;

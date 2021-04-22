@@ -43,5 +43,5 @@ public class CoverBaseRequest {
     @NotNull(message = "type不能为空")
     @Max(value = 2)
     @Min(value = 1)
-    private Integer type;
+    private Integer type = 2;
 }

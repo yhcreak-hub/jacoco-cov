@@ -127,6 +127,10 @@ public class CodeCovServiceImpl implements CodeCovService {
             result.setCoverStatus(-1);
             result.setLineCoverage(-1);
             result.setBranchCoverage(-1);
+            result.setInsCoverage(-1);
+            result.setCxtyCoverage(-1);
+            result.setClassCoverage(-1);
+            result.setMethodCoverage(-1);
             result.setErrMsg("uuid对应的报告不存在");
             return result;
         }
@@ -136,7 +140,7 @@ public class CodeCovServiceImpl implements CodeCovService {
             String logFile = coverageReport.getLogFile().replace(LOG_PATH, LocalIpUtils.getTomcatBaseUrl());
             result.setLogFile(logFile);
             if (coverageReport.getRequestStatus() < Constants.JobStatus.SUCCESS.val()) {
-                result.setCoverStatus(0);
+                result.setCoverStatus(coverageReport.getRequestStatus());
                 result.setErrMsg("正在统计增量覆盖率..." + Constants.JobStatus.desc(coverageReport.getRequestStatus()));
             } else if (coverageReport.getRequestStatus() > Constants.JobStatus.SUCCESS.val()) {
                 result.setCoverStatus(-1);
@@ -291,6 +295,15 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     @Override
     public void triggerEnvCov(EnvCoverRequest envCoverRequest) {
+        if(null==envCoverRequest.getUuid()||envCoverRequest.getUuid().equals("")){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("uuid"));
+        }
+        if(null==envCoverRequest.getAddress()||envCoverRequest.getAddress().equals("")){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("address"));
+        }
+        if(null==envCoverRequest.getNowVersion()||envCoverRequest.getNowVersion().equals("")){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("nowVersion"));
+        }
         try {
             CoverageReportEntity coverageReport = new CoverageReportEntity();
             if(null!=envCoverRequest.getSourceCode() && envCoverRequest.getSourceCode().equals("magic")){

@@ -27,7 +27,7 @@ public class CoverResult {
     private double insCoverage;
     private String errMsg;
     private String logFile;
-    private Date createTime;
-    private Date updateTime;
+    private Date gmtCreated;
+    private Date gmtModified;
 
 }
