@@ -408,9 +408,17 @@ public class CodeCovServiceImpl implements CodeCovService {
                         if(""!=module) {
                             if(new File(deployInfoEntity.getCodePath()+"/" +module +"/src/main/java/").exists()){
                                 builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
+                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/src/main/java/").exists()){
+                                builder.append("--sourcefiles ./" + module + "service/src/main/java/ ");
+                            }else{
+                                builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/").exists()){
+                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/ ").exists()){
                                 builder.append("--classfiles ./" + module + "/target/classes/com/ ");
+                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/target/classes/com/ ").exists()){
+                                builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
+                            }else{
+                                builder.append("--classfiles ./" + module + " ");
                             }
                         }
                     }
@@ -489,9 +497,17 @@ public class CodeCovServiceImpl implements CodeCovService {
                             StringBuilder buildertmp = new StringBuilder("java -jar " + JACOCO_PATH + " report "+execPath+"/jacoco.exec");
                             if(new File(deployInfoEntity.getCodePath()+"/" +module +"/src/main/java/").exists()){
                                 builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
+                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/src/main/java/").exists()){
+                                builder.append("--sourcefiles ./" + module + "service/src/main/java/ ");
+                            }else{
+                                builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/").exists()){
+                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/ ").exists()){
                                 builder.append("--classfiles ./" + module + "/target/classes/com/ ");
+                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/target/classes/com/ ").exists()){
+                                builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
+                            }else{
+                                builder.append("--classfiles ./" + module + " ");
                             }
                             if (!StringUtils.isEmpty(coverageReport.getDiffMethod())) {
                                 builder.append("--diffFile " + coverageReport.getDiffMethod());
