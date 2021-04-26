@@ -30,7 +30,7 @@ public class CodeCloneExecutor {
             coverageReport.setErrMsg("两个commitId一样，无增量代码");
             coverageReport.setRequestStatus(Constants.JobStatus.NODIFF.val());
             coverageReport.setReportUrl(Constants.NO_DIFFCODE_REPORT);
-            return;
+            throw new ResponseException("两个commitId一样，无增量代码");
         }
         String logFile = LocalIpUtils.getTomcatBaseUrl()+"logs/" + coverageReport.getUuid() + ".log";
         coverageReport.setLogFile(logFile);
@@ -45,20 +45,20 @@ public class CodeCloneExecutor {
             log.info("uuid {}开始下载代码...", uuid);
 //            gitHandler.cloneRepository(gitUrl, nowLocalPath, coverageReport.getNowVersion());
             if(0!=gitHandler.cloneByToken(gitUrl,nowLocalPath,coverageReport.getNowVersion())){
-                throw new Exception(coverageReport.getNowVersion());
+                throw new ResponseException(coverageReport.getNowVersion());
             }
             if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
                 String baseLocalPath = CODE_ROOT + uuid + "/" + coverageReport.getBaseVersion().replace("/", "_");
                 coverageReport.setBaseLocalPath(baseLocalPath);
 //                gitHandler.cloneRepository(gitUrl, baseLocalPath, coverageReport.getBaseVersion());
                 if(0!= gitHandler.cloneByToken(gitUrl, baseLocalPath, coverageReport.getBaseVersion())){
-                    throw new Exception(coverageReport.getBaseVersion());
+                    throw new ResponseException(coverageReport.getBaseVersion());
                 }
             }
             log.info("uuid {}完成下载代码...", uuid);
             coverageReport.setRequestStatus(Constants.JobStatus.CLONE_DONE.val());
         } catch (Exception e) {
-            log.error("下载代码发生异常:{}", coverageReport.getUuid(), e);
+            log.error("下载代码发生异常:{}", coverageReport.getUuid(), e.getMessage());
             coverageReport.setErrMsg("下载代码发生异常:" + e.getMessage());
             coverageReport.setRequestStatus(Constants.JobStatus.CLONE_FAIL.val());
         }

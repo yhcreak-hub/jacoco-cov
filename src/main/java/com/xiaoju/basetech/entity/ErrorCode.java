@@ -5,9 +5,9 @@ import org.apache.commons.lang3.StringUtils;
 public enum ErrorCode {
     SUCCESS(200, "success"),
     FAIL(-1, "fail"),
-    PERMISSION_FORBIDDEN(10001, "权限不足"),
-    INVALID_PARAMETER(10002, "无效的参数"),
-    SERVER_EXCEPTION(50000, "服务异常");
+    PERMISSION_FORBIDDEN(201, "权限不足"),
+    INVALID_PARAMETER(301, "无效的参数"),
+    SERVER_EXCEPTION(501, "服务异常");
 
     private int code;
     private String msg;

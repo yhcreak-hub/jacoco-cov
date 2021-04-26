@@ -288,48 +288,51 @@ public class CodeCovServiceImpl implements CodeCovService {
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("uuid"));
         }
         if(null==envCoverRequest.getAddress()||envCoverRequest.getAddress().equals("")){
+            log.error(envCoverRequest.getUuid()+"参数错误:address ");
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("address"));
         }
         if(null==envCoverRequest.getNowVersion()||envCoverRequest.getNowVersion().equals("")){
+            log.error(envCoverRequest.getUuid()+"参数错误:nowVersion ");
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("nowVersion"));
         }
+        if(!TelnetUtil.telnet(envCoverRequest.getAddress(),envCoverRequest.getPort(),2000)){
+            log.error(envCoverRequest.getUuid()+"参数错误:address or port");
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("address 或 port"));
+        }
+
+        CoverageReportEntity coverageReport = new CoverageReportEntity();
+        if (envCoverRequest.getBaseVersion().equals(envCoverRequest.getNowVersion()) && envCoverRequest.getType() == Constants.ReportType.DIFF.val()) {
+            log.error(envCoverRequest.getUuid()+"参数错误:分支名相同，无增量覆盖率");
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("分支名相同，无增量覆盖率"));
+        }
+        //判断是否来源是magic
+        if(null!=envCoverRequest.getSourceCode() && envCoverRequest.getSourceCode().equals("magic")){
+            coverageReport.setFrom(CoverageFrom.MAGIC.val());
+        }else
+            coverageReport.setFrom(CoverageFrom.ENV.val());
+        coverageReport.setEnvType("");
+        coverageReport.setUuid(envCoverRequest.getUuid());
+
+        //判断传参是gitUrl 还是 serviceName，并获取git路径
+        if(null!=envCoverRequest.getGitUrl() && !"".equals(envCoverRequest.getGitUrl())){
+            coverageReport.setGitUrl(envCoverRequest.getGitUrl());
+        }else if(null!=envCoverRequest.getServiceName() && !"".equals(envCoverRequest.getServiceName())){
+            coverageReport.setGitUrl(gitHandler.getGitLabInfo(envCoverRequest.getServiceName()).getGitSSHurl());
+        }else{
+            log.error(envCoverRequest.getUuid()+"参数错误:gitUrl or serviceName");
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("gitUrl or serviceName"));
+        }
+        coverageReport.setNowVersion(envCoverRequest.getNowVersion());
+        coverageReport.setType(envCoverRequest.getType());
+
+        if (!StringUtils.isEmpty(envCoverRequest.getBaseVersion())) {
+            coverageReport.setBaseVersion(envCoverRequest.getBaseVersion());
+        }
+        if (!StringUtils.isEmpty(envCoverRequest.getSubModule())) {
+            coverageReport.setSubModule(envCoverRequest.getSubModule());
+        }
+        log.info("入参 envCoverRequest=uuid:{},nowVersion:{},address:{},type:{}",envCoverRequest.getUuid(),envCoverRequest.getNowVersion(),envCoverRequest.getAddress(), envCoverRequest.getType());
         try {
-            if(!TelnetUtil.telnet(envCoverRequest.getAddress(),envCoverRequest.getPort(),2000)){
-                throw new ResponseException(envCoverRequest.getAddress() + " 或 " + envCoverRequest.getPort()+ " 错误");
-            }
-            log.info("入参 envCoverRequest=uuid:{}, baseVersion::{},nowVersion:{},address:{},type:{}",envCoverRequest.getUuid(),envCoverRequest.getBaseVersion(),envCoverRequest.getNowVersion(),envCoverRequest.getAddress(), envCoverRequest.getType());
-            CoverageReportEntity coverageReport = new CoverageReportEntity();
-            //判断是否来源是magic
-            if(null!=envCoverRequest.getSourceCode() && envCoverRequest.getSourceCode().equals("magic")){
-                coverageReport.setFrom(CoverageFrom.MAGIC.val());
-            }else
-                coverageReport.setFrom(CoverageFrom.ENV.val());
-            coverageReport.setEnvType("");
-            coverageReport.setUuid(envCoverRequest.getUuid());
-            //判断传参是gitUrl 还是 serviceName，并获取git路径
-            if(null!=envCoverRequest.getGitUrl() && !"".equals(envCoverRequest.getGitUrl())){
-                coverageReport.setGitUrl(envCoverRequest.getGitUrl());
-            }else if(null!=envCoverRequest.getServiceName() && !"".equals(envCoverRequest.getServiceName())){
-                coverageReport.setGitUrl(gitHandler.getGitLabInfo(envCoverRequest.getServiceName()).getGitSSHurl());
-            }else
-                throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),"参数错误 gitUrl or serviceName");
-            coverageReport.setNowVersion(envCoverRequest.getNowVersion());
-            coverageReport.setType(envCoverRequest.getType());
-
-            if (!StringUtils.isEmpty(envCoverRequest.getBaseVersion())) {
-                coverageReport.setBaseVersion(envCoverRequest.getBaseVersion());
-            }
-            if (!StringUtils.isEmpty(envCoverRequest.getSubModule())) {
-                coverageReport.setSubModule(envCoverRequest.getSubModule());
-            }
-
-            if (envCoverRequest.getBaseVersion().equals(envCoverRequest.getNowVersion()) && envCoverRequest.getType() == Constants.ReportType.DIFF.val()) {
-                coverageReport.setRequestStatus(Constants.JobStatus.NODIFF.val());
-                coverageReport.setErrMsg("分支名称相同，没有增量方法");
-                coverageReportDao.insertCoverageReportById(coverageReport);
-                return;
-            }
-
             coverageReport.setRequestStatus(Constants.JobStatus.WAITING.val());
             coverageReportDao.insertCoverageReportById(coverageReport);
             deployInfoDao.insertDeployId(envCoverRequest.getUuid(), envCoverRequest.getAddress(), envCoverRequest.getPort());
@@ -338,7 +341,6 @@ public class CodeCovServiceImpl implements CodeCovService {
                 cloneAndCompileCode(coverageReport);
                 if (coverageReport.getRequestStatus() != Constants.JobStatus.COMPILE_DONE.val()) {
                     log.info("{}计算覆盖率具体步骤...编译失败uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
-                    codeCloneExecutor.deleteDir(EXEC_PATH+coverageReport.getUuid());
                     codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                     return;
                 }
@@ -347,13 +349,11 @@ public class CodeCovServiceImpl implements CodeCovService {
                     calculateDeployDiffMethods(coverageReport);
                     if (coverageReport.getRequestStatus() != Constants.JobStatus.DIFF_METHOD_DONE.val()) {
                         log.info("{}计算覆盖率具体步骤...计算增量代码失败，uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
-                        codeCloneExecutor.deleteDir(EXEC_PATH+coverageReport.getUuid());
                         codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                         return;
                     }
                 }
                 calculateEnvCov(coverageReport);
-                codeCloneExecutor.deleteDir(EXEC_PATH+coverageReport.getUuid());
                 codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                 //调用magic接口，返回覆盖率信息
                 if(null != envCoverRequest.getSourceCode() &&envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
@@ -362,7 +362,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                 }
             }).start();
         } catch (Exception e) {
-            throw new ResponseException(e.getMessage());
+            throw new ResponseException(envCoverRequest+": "+e.getMessage());
         }
 
     }
@@ -551,8 +551,8 @@ public class CodeCovServiceImpl implements CodeCovService {
             log.error("uuid={}获取超时，请检查address and port", uuid);
         } catch (Exception e) {
             coverageReport.setRequestStatus(Constants.JobStatus.ENVREPORT_FAIL.val());
-            coverageReport.setErrMsg("获取jacoco.exec 文件发生未知错误");
-            log.error("uuid={}获取jacoco.exec 文件发生未知错误", uuid, e);
+            coverageReport.setErrMsg("获取jacoco.exec文件执行失败，请检查address and port");
+            log.error("uuid={}获取jacoco.exec文件执行失败，请检查address and port", uuid, e);
             log.error("uuid={}", coverageReport.getUuid(), coverageReport.getErrMsg());
         } finally {
             coverageReportDao.updateCoverageReportByReport(coverageReport);
