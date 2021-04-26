@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 import java.io.File;
+import java.io.FilenameFilter;
 
 import static com.xiaoju.basetech.util.Constants.CODE_ROOT;
 
@@ -77,6 +78,24 @@ public class CodeCloneExecutor {
         }catch(Exception e){
             log.error("删除代码发生异常:{}",filePath, e);
         }
+    }
+
+    public  String getResPath(String filePath , String fileName) {
+        File file = new File(filePath);
+        if(!file.exists()){
+            return "";
+        }
+        File[] list = file.listFiles();
+        if(list!=null)
+            for (File innerFilePath : list) {
+                if(innerFilePath.isDirectory()){
+                    if(innerFilePath.toString().endsWith(fileName)){
+                        return innerFilePath.toString();
+                    }
+                    getResPath(innerFilePath.toString(),fileName);
+                }
+            }
+        return "";
     }
 
 }

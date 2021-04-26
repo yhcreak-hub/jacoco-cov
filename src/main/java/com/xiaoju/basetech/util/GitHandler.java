@@ -7,8 +7,10 @@ package com.xiaoju.basetech.util;
  */
 
 import com.jayway.jsonpath.JsonPath;
+import com.xiaoju.basetech.dao.ServiceInfoDao;
 import com.xiaoju.basetech.entity.GitAuth;
 import com.xiaoju.basetech.entity.GitLabEntity;
+import com.xiaoju.basetech.entity.ServiceInfoEntity;
 import org.eclipse.jgit.api.Git;
 
 import java.io.File;
@@ -48,6 +50,10 @@ public class GitHandler {
 
     @Autowired
     private GitLabEntity gitLabEntity;
+
+    @Autowired
+    private ServiceInfoDao serviceInfoDao;
+
 
     public Git cloneRepository(String gitUrl, String codePath, String commitId) throws GitAPIException {
         Git git = Git.cloneRepository()
@@ -99,8 +105,21 @@ public class GitHandler {
 
     //根据应用名获取git全路径
     public GitLabEntity  getGitLabInfo(String serviceName){
-        String gitUrl = HttpUtils.get(ppmsUrl + "/api/appsystem/fetchdetail"+"?query=" + serviceName + "&teamId=0");
-        gitLabEntity.setGitSSHurl(JsonPath.read(gitUrl,"$.data.items[0].gitUrl"));
+
+        String gitUrl="";
+        ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(serviceName);
+        if(null!=serviceInfoEntity && null !=serviceInfoEntity.getGitUrl()  && !serviceInfoEntity.getGitUrl().equals("")){
+            gitUrl = serviceInfoEntity.getGitUrl();
+        }else{
+            if(null==serviceInfoEntity){
+                serviceInfoEntity = new ServiceInfoEntity();
+            }
+            gitUrl = JsonPath.read(HttpUtils.get(ppmsUrl + "/api/appsystem/fetchdetail"+"?query=" + serviceName + "&teamId=0"),"$.data.items[0].gitUrl");
+            serviceInfoEntity.setServiceName(serviceName);
+            serviceInfoEntity.setGitUrl(gitUrl);
+            serviceInfoDao.insertServiceInfo(serviceInfoEntity);
+        }
+        gitLabEntity.setGitSSHurl(gitUrl);
         return gitLabEntity;
 }
 }

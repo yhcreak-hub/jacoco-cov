@@ -4,6 +4,7 @@ package com.xiaoju.basetech.service.impl;
 import com.google.common.base.Preconditions;
 import com.xiaoju.basetech.dao.CoverageReportDao;
 import com.xiaoju.basetech.dao.DeployInfoDao;
+import com.xiaoju.basetech.dao.ServiceInfoDao;
 import com.xiaoju.basetech.entity.*;
 import com.xiaoju.basetech.service.CodeCovService;
 import com.xiaoju.basetech.util.*;
@@ -49,6 +50,9 @@ public class CodeCovServiceImpl implements CodeCovService {
     private CoverageReportDao coverageReportDao;
     @Autowired
     private DeployInfoDao deployInfoDao;
+
+    @Autowired
+    private ServiceInfoDao serviceInfoDao;
 
     @Autowired
     private DiffMethodsCalculator diffMethodsCalculator;
@@ -264,7 +268,7 @@ public class CodeCovServiceImpl implements CodeCovService {
         DeployInfoEntity deployInfo = new DeployInfoEntity();
         deployInfo.setUuid(coverageReport.getUuid());
         deployInfo.setCodePath(coverageReport.getNowLocalPath());
-        String pomPath = deployInfo.getCodePath() + "/pom.xml";
+        String pomPath = deployInfo.getCodePath() +coverageReport.getSubModule()+ "/pom.xml";
         ArrayList<String> moduleList = MavenModuleUtil.getValidModules(pomPath);
         StringBuilder moduleNames = new StringBuilder("");
         for (String module : moduleList) {
@@ -330,6 +334,8 @@ public class CodeCovServiceImpl implements CodeCovService {
         }
         if (!StringUtils.isEmpty(envCoverRequest.getSubModule())) {
             coverageReport.setSubModule(envCoverRequest.getSubModule());
+        }else{
+            coverageReport.setSubModule(serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName()).getSubModule());
         }
         log.info("入参 envCoverRequest=uuid:{},nowVersion:{},address:{},type:{}",envCoverRequest.getUuid(),envCoverRequest.getNowVersion(),envCoverRequest.getAddress(), envCoverRequest.getType());
         try {
@@ -383,7 +389,6 @@ public class CodeCovServiceImpl implements CodeCovService {
         if (coverageReport.getType() == 1) {
             reportName = "ManualCoverage";
         }
-
         try {
             int exitCode = CmdExecutor.executeCmd(new String[]{"cd " + coverageReport.getNowLocalPath() + "&&java -jar " +
                     JACOCO_PATH + " dump --address " + deployInfoEntity.getAddress() + " --port " +
@@ -398,6 +403,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                 int e2Code = CmdExecutor.executeCmd(new String[]{"cd " + execPath + "&&mv newjacoco.exec jacoco.exec"},CMD_TIMEOUT);
 
                 CmdExecutor.executeCmd(new String[]{"rm -rf " + REPORT_PATH + uuid}, CMD_TIMEOUT);
+                String subModulePath = deployInfoEntity.getCodePath()+coverageReport.getSubModule();
                 String[] moduleList = deployInfoEntity.getChildModules().split(",");
                 StringBuilder builder = new StringBuilder("java -jar " + JACOCO_PATH + " report " + execPath + "/jacoco.exec ");
                 // 单模块的时候没有moduleList
@@ -408,16 +414,16 @@ public class CodeCovServiceImpl implements CodeCovService {
                     // 多模块
                     for (String module : moduleList) {
                         if(""!=module) {
-                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/src/main/java/").exists()){
+                            if(new File(subModulePath+"/" +module +"/src/main/java/").exists()){
                                 builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
-                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/src/main/java/").exists()){
+                            }else if(new File(subModulePath+"/" +module +"service/src/main/java/").exists()){
                                 builder.append("--sourcefiles ./" + module + "service/src/main/java/ ");
                             }else{
                                 builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/ ").exists()){
+                            if(new File(subModulePath+"/" +module +"/target/classes/com/ ").exists()){
                                 builder.append("--classfiles ./" + module + "/target/classes/com/ ");
-                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/target/classes/com/ ").exists()){
+                            }else if(new File(subModulePath+"/" +module +"service/target/classes/com/ ").exists()){
                                 builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
                             }else{
                                 builder.append("--classfiles ./" + module + " ");
@@ -430,8 +436,8 @@ public class CodeCovServiceImpl implements CodeCovService {
 
                 }
                 builder.append(" --html ./jacocoreport/ --encoding utf-8 --name " + reportName + ">>" + logFile);
-                int covExitCode = CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&" + builder.toString()}, CMD_TIMEOUT);
-                File reportFile = new File(deployInfoEntity.getCodePath() + "/jacocoreport/index.html");
+                int covExitCode = CmdExecutor.executeCmd(new String[]{"cd " +subModulePath + "&&" + builder.toString()}, CMD_TIMEOUT);
+                File reportFile = new File(subModulePath + "/jacocoreport/index.html");
                 if (covExitCode == 0 && reportFile.exists()) {
                     try {
                         // 解析并获取覆盖率
@@ -497,16 +503,16 @@ public class CodeCovServiceImpl implements CodeCovService {
                     for (String module : moduleList) {
                         if(""!=module) {
                             StringBuilder buildertmp = new StringBuilder("java -jar " + JACOCO_PATH + " report "+execPath+"/jacoco.exec");
-                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/src/main/java/").exists()){
+                            if(new File(subModulePath+"/" +module +"/src/main/java/").exists()){
                                 builder.append("--sourcefiles ./" + module + "/src/main/java/ ");
-                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/src/main/java/").exists()){
+                            }else if(new File(subModulePath+"/" +module +"service/src/main/java/").exists()){
                                 builder.append("--sourcefiles ./" + module + "service/src/main/java/ ");
                             }else{
                                 builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(deployInfoEntity.getCodePath()+"/" +module +"/target/classes/com/ ").exists()){
+                            if(new File(subModulePath+"/" +module +"/target/classes/com/ ").exists()){
                                 builder.append("--classfiles ./" + module + "/target/classes/com/ ");
-                            }else if(new File(deployInfoEntity.getCodePath()+"/" +module +"service/target/classes/com/ ").exists()){
+                            }else if(new File(subModulePath+"/" +module +"service/target/classes/com/ ").exists()){
                                 builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
                             }else{
                                 builder.append("--classfiles ./" + module + " ");
@@ -515,19 +521,19 @@ public class CodeCovServiceImpl implements CodeCovService {
                                 builder.append("--diffFile " + coverageReport.getDiffMethod());
                             }
                             buildertmp.append(" --html jacocoreport/" + module + " --encoding utf-8 --name " + reportName + ">>" + logFile);
-                            if (CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&" + buildertmp.toString()}, CMD_TIMEOUT) == 0) {
-                                childReportList.add(deployInfoEntity.getCodePath() + "/jacocoreport/" + module + "/index.html");
+                            if (CmdExecutor.executeCmd(new String[]{"cd " + subModulePath + "&&" + buildertmp.toString()}, CMD_TIMEOUT) == 0) {
+                                childReportList.add(subModulePath + "/jacocoreport/" + module + "/index.html");
                             }
                         }
                     }
                         // 合并
-                        CmdExecutor.executeCmd(new String[]{"cd " + deployInfoEntity.getCodePath() + "&&cp -rf jacocoreport " + REPORT_PATH + uuid + "/"}, CMD_TIMEOUT);
+                        CmdExecutor.executeCmd(new String[]{"cd " + subModulePath + "&&cp -rf jacocoreport " + REPORT_PATH + uuid + "/"}, CMD_TIMEOUT);
                         Integer[] result = MergeReportHtml.mergeHtml(childReportList, REPORT_PATH + uuid + "/index.html");
 
                         if (result[0] > 0) {
                             coverageReport.setReportUrl(LocalIpUtils.getTomcatBaseUrl() + uuid + "/index.html");
                             coverageReport.setRequestStatus(Constants.JobStatus.SUCCESS.val());
-                            FileUtil.cleanDir(new File(coverageReport.getNowLocalPath()).getParent());
+//                            FileUtil.cleanDir(new File(coverageReport.getNowLocalPath()).getParent());
                             CmdExecutor.executeCmd(new String[]{"cp -r " + JACOCO_RESOURE_PATH + " " + REPORT_PATH + uuid}, CMD_TIMEOUT);
                             coverageReport.setLineCoverage(Double.valueOf(result[2]));
                             coverageReport.setBranchCoverage(Double.valueOf(result[1]));

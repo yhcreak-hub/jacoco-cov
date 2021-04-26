@@ -53,8 +53,8 @@ public class JDiffFiles {
             return map;
         }
         try {
-            File newF = new File(coverageReport.getNowLocalPath());
-            File oldF = new File(coverageReport.getBaseLocalPath());
+            File newF = new File(coverageReport.getNowLocalPath()+coverageReport.getSubModule());
+            File oldF = new File(coverageReport.getBaseLocalPath()+coverageReport.getSubModule());
             Git newGit;
             Git oldGit;
             Repository newRepository;
