@@ -1,6 +1,7 @@
 package com.xiaoju.basetech.entity;
 
 import lombok.Data;
+import lombok.ToString;
 
 /**
  * @description:
@@ -8,6 +9,7 @@ import lombok.Data;
  * @time: 2020/4/26 7:52 PM
  */
 @Data
+@ToString(callSuper = true)
 public class EnvCoverRequest extends CoverBaseRequest{
 
     private String address;

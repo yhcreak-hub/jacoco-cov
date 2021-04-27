@@ -288,6 +288,7 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     @Override
     public void triggerEnvCov(EnvCoverRequest envCoverRequest) {
+        log.info("入参:{}",envCoverRequest.toString());
         if(null==envCoverRequest.getUuid()||envCoverRequest.getUuid().equals("")){
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("uuid"));
         }
@@ -343,7 +344,6 @@ public class CodeCovServiceImpl implements CodeCovService {
 //        else{
 //            coverageReport.setSubModule(serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName()).getSubModule());
 //        }
-        log.info("入参 envCoverRequest=uuid:{},nowVersion:{},address:{},type:{}",envCoverRequest.getUuid(),envCoverRequest.getNowVersion(),envCoverRequest.getAddress(), envCoverRequest.getType());
         try {
             coverageReport.setRequestStatus(Constants.JobStatus.WAITING.val());
             coverageReportDao.insertCoverageReportById(coverageReport);
