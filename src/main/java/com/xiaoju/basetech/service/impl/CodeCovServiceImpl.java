@@ -309,14 +309,18 @@ public class CodeCovServiceImpl implements CodeCovService {
             log.error(envCoverRequest.getUuid()+"参数错误:分支名相同，无增量覆盖率");
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("分支名相同，无增量覆盖率"));
         }
-        //判断是否来源是magic
-        if(null!=envCoverRequest.getSourceCode() && envCoverRequest.getSourceCode().equals("magic")){
-            coverageReport.setFrom(CoverageFrom.MAGIC.val());
+        //判断来源及是否需要定时任务
+        if(null!=envCoverRequest.getSourceCode()){
+            if(envCoverRequest.getSourceCode().toLowerCase().equals("enableschedule")){
+                coverageReport.setFrom(CoverageFrom.ENV.val());
+            }else if(envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
+                coverageReport.setFrom(CoverageFrom.MAGIC.val());
+            }else
+                coverageReport.setFrom(CoverageFrom.NoSchedule.val());
         }else
-            coverageReport.setFrom(CoverageFrom.ENV.val());
+            coverageReport.setFrom(CoverageFrom.NoSchedule.val());
         coverageReport.setEnvType("");
         coverageReport.setUuid(envCoverRequest.getUuid());
-
         //判断传参是gitUrl 还是 serviceName，并获取git路径
         if(null!=envCoverRequest.getGitUrl() && !"".equals(envCoverRequest.getGitUrl())){
             coverageReport.setGitUrl(envCoverRequest.getGitUrl());
