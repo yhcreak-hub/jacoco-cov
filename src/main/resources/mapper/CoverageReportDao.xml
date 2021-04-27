@@ -141,6 +141,7 @@
         `diffmethod`=#{coverageReportEntity.diffMethod},
         `log_file`=#{coverageReportEntity.logFile},
         `now_local_path`=#{coverageReportEntity.nowLocalPath},
+        `sub_module`=#{coverageReportEntity.subModule},
         `gmt_modified`=NOW()
         WHERE job_record_uuid=#{coverageReportEntity.uuid}
     </update>

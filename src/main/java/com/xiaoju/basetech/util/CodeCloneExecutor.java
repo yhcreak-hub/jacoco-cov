@@ -63,7 +63,7 @@ public class CodeCloneExecutor {
                 if(!sb.equals("")){
                     sb = sb.substring(nowLocalPath.length());
                     coverageReport.setSubModule(sb);
-                    coverageReportDao.updateCoverageReportByReport(coverageReport);
+//                    coverageReportDao.updateCoverageReportByReport(coverageReport);
                     //diff_service_info库建好后打开
 //                    ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
 //                    serviceInfoEntity.setSubModule(sb);
