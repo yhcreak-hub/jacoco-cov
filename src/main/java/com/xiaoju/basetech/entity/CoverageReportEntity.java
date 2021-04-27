@@ -42,5 +42,6 @@ public class CoverageReportEntity {
     private String reportFile;
     private Integer from;
     private String logFile = "";
+    private String serviceName = "";
 
 }

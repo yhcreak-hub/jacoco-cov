@@ -51,8 +51,8 @@ public class GitHandler {
     @Autowired
     private GitLabEntity gitLabEntity;
 
-    @Autowired
-    private ServiceInfoDao serviceInfoDao;
+//    @Autowired
+//    private ServiceInfoDao serviceInfoDao;
 
 
     public Git cloneRepository(String gitUrl, String codePath, String commitId) throws GitAPIException {
@@ -106,19 +106,21 @@ public class GitHandler {
     //根据应用名获取git全路径
     public GitLabEntity  getGitLabInfo(String serviceName){
 
-        String gitUrl="";
-        ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(serviceName);
-        if(null!=serviceInfoEntity && null !=serviceInfoEntity.getGitUrl()  && !serviceInfoEntity.getGitUrl().equals("")){
-            gitUrl = serviceInfoEntity.getGitUrl();
-        }else{
-            if(null==serviceInfoEntity){
-                serviceInfoEntity = new ServiceInfoEntity();
-            }
-            gitUrl = JsonPath.read(HttpUtils.get(ppmsUrl + "/api/appsystem/fetchdetail"+"?query=" + serviceName + "&teamId=0"),"$.data.items[0].gitUrl");
-            serviceInfoEntity.setServiceName(serviceName);
-            serviceInfoEntity.setGitUrl(gitUrl);
-            serviceInfoDao.insertServiceInfo(serviceInfoEntity);
-        }
+        String gitUrl = JsonPath.read(HttpUtils.get(ppmsUrl + "/api/appsystem/fetchdetail"+"?query=" + serviceName + "&teamId=0"),"$.data.items[0].gitUrl");
+
+          //diff_service_info建好后可以放开
+//        ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(serviceName);
+//        if(null!=serviceInfoEntity && null !=serviceInfoEntity.getGitUrl()  && !serviceInfoEntity.getGitUrl().equals("")){
+//            gitUrl = serviceInfoEntity.getGitUrl();
+//        }else{
+//            if(null==serviceInfoEntity){
+//                serviceInfoEntity = new ServiceInfoEntity();
+//            }
+//            gitUrl = JsonPath.read(HttpUtils.get(ppmsUrl + "/api/appsystem/fetchdetail"+"?query=" + serviceName + "&teamId=0"),"$.data.items[0].gitUrl");
+//            serviceInfoEntity.setServiceName(serviceName);
+//            serviceInfoEntity.setGitUrl(gitUrl);
+//            serviceInfoDao.insertServiceInfo(serviceInfoEntity);
+//        }
         gitLabEntity.setGitSSHurl(gitUrl);
         return gitLabEntity;
 }

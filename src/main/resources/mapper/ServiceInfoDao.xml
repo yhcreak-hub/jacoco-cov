@@ -36,6 +36,8 @@
         UPDATE diff_service_info
         SET
         `sub_module`=#{serviceInfoEntity.subModule},
+        `git_url`=#{serviceInfoEntity.gitUrl},
+        `child_modules`=#{serviceInfoEntity.childModules}
         WHERE service_name=#{serviceInfoEntity.serviceName}
     </update>
 </mapper>

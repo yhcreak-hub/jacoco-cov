@@ -51,8 +51,8 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Autowired
     private DeployInfoDao deployInfoDao;
 
-    @Autowired
-    private ServiceInfoDao serviceInfoDao;
+//    @Autowired
+//    private ServiceInfoDao serviceInfoDao;
 
     @Autowired
     private DiffMethodsCalculator diffMethodsCalculator;
@@ -322,6 +322,7 @@ public class CodeCovServiceImpl implements CodeCovService {
             coverageReport.setGitUrl(envCoverRequest.getGitUrl());
         }else if(null!=envCoverRequest.getServiceName() && !"".equals(envCoverRequest.getServiceName())){
             coverageReport.setGitUrl(gitHandler.getGitLabInfo(envCoverRequest.getServiceName()).getGitSSHurl());
+            coverageReport.setServiceName(envCoverRequest.getServiceName());
         }else{
             log.error(envCoverRequest.getUuid()+"参数错误:gitUrl or serviceName");
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("gitUrl or serviceName"));
@@ -334,9 +335,10 @@ public class CodeCovServiceImpl implements CodeCovService {
         }
         if (!StringUtils.isEmpty(envCoverRequest.getSubModule())) {
             coverageReport.setSubModule(envCoverRequest.getSubModule());
-        }else{
-            coverageReport.setSubModule(serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName()).getSubModule());
         }
+//        else{
+//            coverageReport.setSubModule(serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName()).getSubModule());
+//        }
         log.info("入参 envCoverRequest=uuid:{},nowVersion:{},address:{},type:{}",envCoverRequest.getUuid(),envCoverRequest.getNowVersion(),envCoverRequest.getAddress(), envCoverRequest.getType());
         try {
             coverageReport.setRequestStatus(Constants.JobStatus.WAITING.val());

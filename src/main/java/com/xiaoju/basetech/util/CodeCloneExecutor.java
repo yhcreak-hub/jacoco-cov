@@ -1,8 +1,11 @@
 package com.xiaoju.basetech.util;
 
+import com.xiaoju.basetech.dao.CoverageReportDao;
+import com.xiaoju.basetech.dao.ServiceInfoDao;
 import com.xiaoju.basetech.entity.CoverageReportEntity;
 import com.xiaoju.basetech.entity.ErrorCode;
 import com.xiaoju.basetech.entity.ResponseException;
+import com.xiaoju.basetech.entity.ServiceInfoEntity;
 import jodd.io.FileUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +29,12 @@ public class CodeCloneExecutor {
     @Autowired
     private GitHandler gitHandler;
 
+    @Autowired
+    private CoverageReportDao coverageReportDao;
+
+//    @Autowired
+//    private ServiceInfoDao serviceInfoDao;
+
     public void cloneCode(CoverageReportEntity coverageReport) {
         if (coverageReport.getType() == Constants.ReportType.DIFF.val() && coverageReport.getNowVersion().equals(coverageReport.getBaseVersion())) {
             coverageReport.setErrMsg("两个commitId一样，无增量代码");
@@ -38,20 +47,32 @@ public class CodeCloneExecutor {
         try {
             String uuid = coverageReport.getUuid();
             String nowLocalPath = CODE_ROOT + uuid + "/" + coverageReport.getNowVersion().replace("/", "_");
+
             coverageReport.setNowLocalPath(nowLocalPath);
             if (new File(CODE_ROOT + uuid + "/").exists()) {
                 FileUtil.cleanDir(CODE_ROOT + uuid + "/");
             }
             String gitUrl = coverageReport.getGitUrl();
             log.info("uuid {}开始下载代码...", uuid);
-//            gitHandler.cloneRepository(gitUrl, nowLocalPath, coverageReport.getNowVersion());
             if(0!=gitHandler.cloneByToken(gitUrl,nowLocalPath,coverageReport.getNowVersion())){
                 throw new ResponseException(coverageReport.getNowVersion());
+            }
+            //最后一次获取subModule
+            if(coverageReport.getSubModule().equals("")){
+                String sb = getResPath(nowLocalPath,coverageReport.getServiceName());
+                if(!sb.equals("")){
+                    sb = sb.substring(nowLocalPath.length());
+                    coverageReport.setSubModule(sb);
+                    coverageReportDao.updateCoverageReportByReport(coverageReport);
+                    //diff_service_info库建好后打开
+//                    ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
+//                    serviceInfoEntity.setSubModule(sb);
+//                    serviceInfoDao.updateServiceInfo(serviceInfoEntity);
+                }
             }
             if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
                 String baseLocalPath = CODE_ROOT + uuid + "/" + coverageReport.getBaseVersion().replace("/", "_");
                 coverageReport.setBaseLocalPath(baseLocalPath);
-//                gitHandler.cloneRepository(gitUrl, baseLocalPath, coverageReport.getBaseVersion());
                 if(0!= gitHandler.cloneByToken(gitUrl, baseLocalPath, coverageReport.getBaseVersion())){
                     throw new ResponseException(coverageReport.getBaseVersion());
                 }
@@ -80,22 +101,27 @@ public class CodeCloneExecutor {
         }
     }
 
-    public  String getResPath(String filePath , String fileName) {
+    public  static String getResPath(String filePath , String fileName) {
         File file = new File(filePath);
         if(!file.exists()){
             return "";
         }
+        String s = "";
         File[] list = file.listFiles();
         if(list!=null)
             for (File innerFilePath : list) {
                 if(innerFilePath.isDirectory()){
                     if(innerFilePath.toString().endsWith(fileName)){
                         return innerFilePath.toString();
+                    }else{
+                        s = getResPath(innerFilePath.toString(),fileName);
+                        if(!s.equals("")){
+                            return s;
+                        }
                     }
-                    getResPath(innerFilePath.toString(),fileName);
                 }
             }
-        return "";
+        return s;
     }
 
 }
