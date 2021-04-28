@@ -128,15 +128,15 @@
 
     <update id="updateCoverageReportByReport" parameterType="com.xiaoju.basetech.entity.CoverageReportEntity">
         UPDATE diff_coverage_report
-        SET
+        set
         `request_status`=#{coverageReportEntity.requestStatus},
         `err_msg`=#{coverageReportEntity.errMsg},
-        `line_coverage`=#{coverageReportEntity.lineCoverage},
-        `branch_coverage`=#{coverageReportEntity.branchCoverage},
-        `cxty_coverage`=#{coverageReportEntity.cxtyCoverage},
-        `class_coverage`=#{coverageReportEntity.classCoverage},
-        `method_coverage`=#{coverageReportEntity.methodCoverage},
-        `ins_coverage`=#{coverageReportEntity.insCoverage},
+            <if test="coverageReportEntity.lineCoverage != -1">`line_coverage`=#{coverageReportEntity.lineCoverage},</if>
+            <if test="coverageReportEntity.branchCoverage != -1">`branch_coverage`=#{coverageReportEntity.branchCoverage},</if>
+            <if test="coverageReportEntity.cxtyCoverage != -1">`cxty_coverage`=#{coverageReportEntity.cxtyCoverage},</if>
+            <if test="coverageReportEntity.classCoverage != -1">`class_coverage`=#{coverageReportEntity.classCoverage},</if>
+            <if test="coverageReportEntity.methodCoverage != -1">`method_coverage`=#{coverageReportEntity.methodCoverage},</if>
+            <if test="coverageReportEntity.insCoverage != -1">`ins_coverage`=#{coverageReportEntity.insCoverage},</if>
         `report_url`=#{coverageReportEntity.reportUrl},
         `diffmethod`=#{coverageReportEntity.diffMethod},
         `log_file`=#{coverageReportEntity.logFile},
