@@ -32,8 +32,8 @@ public class CodeCloneExecutor {
     @Autowired
     private CoverageReportDao coverageReportDao;
 
-//    @Autowired
-//    private ServiceInfoDao serviceInfoDao;
+    @Autowired
+    private ServiceInfoDao serviceInfoDao;
 
     public void cloneCode(CoverageReportEntity coverageReport) {
         if (coverageReport.getType() == Constants.ReportType.DIFF.val() && coverageReport.getNowVersion().equals(coverageReport.getBaseVersion())) {
@@ -63,11 +63,11 @@ public class CodeCloneExecutor {
                 if(!sb.equals("")){
                     sb = sb.substring(nowLocalPath.length());
                     coverageReport.setSubModule(sb);
-//                    coverageReportDao.updateCoverageReportByReport(coverageReport);
-                    //diff_service_info库建好后打开
-//                    ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
-//                    serviceInfoEntity.setSubModule(sb);
-//                    serviceInfoDao.updateServiceInfo(serviceInfoEntity);
+                    coverageReportDao.updateCoverageReportByReport(coverageReport);
+//                    diff_service_info库建好后打开
+                    ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
+                    serviceInfoEntity.setSubModule(sb);
+                    serviceInfoDao.updateServiceInfo(serviceInfoEntity);
                 }
             }
             if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {

@@ -34,5 +34,16 @@ CREATE TABLE `diff_deploy_info` (
   KEY `id` (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=0 DEFAULT CHARSET=utf8 COMMENT='服务部署地址';
 
-
+CREATE TABLE `diff_service_info` (
+  `id` int(10) unsigned  NOT NULL AUTO_INCREMENT COMMENT '自增ID',
+  `service_name` varchar(50)  NOT NULL COMMENT '服务名',
+  `git_url` varchar(100)  DEFAULT NULL COMMENT 'git地址',
+  `sub_module` varchar(50)  DEFAULT NULL COMMENT '相对路径',
+  `child_modules` varchar(100)  DEFAULT NULL COMMENT '子模块列表',
+  `gmt_created` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `gmt_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+  PRIMARY KEY (`id`),
+  KEY `idx_id` (`id`) USING BTREE,
+  KEY `idx_service_name` (`service_name`) USING HASH
+)  AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COMMENT='服务相关信息';
 

@@ -51,8 +51,8 @@ public class CodeCovServiceImpl implements CodeCovService {
     @Autowired
     private DeployInfoDao deployInfoDao;
 
-//    @Autowired
-//    private ServiceInfoDao serviceInfoDao;
+    @Autowired
+    private ServiceInfoDao serviceInfoDao;
 
     @Autowired
     private DiffMethodsCalculator diffMethodsCalculator;
@@ -341,9 +341,13 @@ public class CodeCovServiceImpl implements CodeCovService {
         if (!StringUtils.isEmpty(envCoverRequest.getSubModule())) {
             coverageReport.setSubModule(envCoverRequest.getSubModule());
         }
-//        else{
-//            coverageReport.setSubModule(serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName()).getSubModule());
-//        }
+        else {
+            ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName());
+            if(serviceInfoEntity !=null){
+                //从数据库获取subModule
+                coverageReport.setSubModule(serviceInfoDao.queryServiceInfo(envCoverRequest.getServiceName()).getSubModule());
+            }
+        }
         try {
             coverageReport.setRequestStatus(Constants.JobStatus.WAITING.val());
             coverageReportDao.insertCoverageReportById(coverageReport);
