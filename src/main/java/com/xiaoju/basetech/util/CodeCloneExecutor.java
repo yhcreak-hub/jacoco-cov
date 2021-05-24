@@ -66,8 +66,15 @@ public class CodeCloneExecutor {
                     coverageReportDao.updateCoverageReportByReport(coverageReport);
 //                    diff_service_info库建好后打开
                     ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
-                    serviceInfoEntity.setSubModule(sb);
-                    serviceInfoDao.insertServiceInfo(serviceInfoEntity);
+                    if(serviceInfoEntity != null){
+                        serviceInfoEntity.setSubModule(sb);
+                        serviceInfoDao.insertServiceInfo(serviceInfoEntity);
+                    }else{
+                        ServiceInfoEntity serviceInfoEntity1 = new ServiceInfoEntity();
+                        serviceInfoEntity1.setServiceName(coverageReport.getServiceName());
+                        serviceInfoEntity1.setSubModule(sb);
+                        serviceInfoDao.insertServiceInfo(serviceInfoEntity1);
+                    }
                 }
             }
             if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
