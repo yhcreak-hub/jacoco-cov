@@ -68,7 +68,7 @@ public class CodeCloneExecutor {
                     ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
                     if(serviceInfoEntity != null){
                         serviceInfoEntity.setSubModule(sb);
-                        serviceInfoDao.insertServiceInfo(serviceInfoEntity);
+                        serviceInfoDao.updateServiceInfo(serviceInfoEntity);
                     }else{
                         ServiceInfoEntity serviceInfoEntity1 = new ServiceInfoEntity();
                         serviceInfoEntity1.setServiceName(coverageReport.getServiceName());
