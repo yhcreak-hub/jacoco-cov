@@ -13,6 +13,7 @@
     <select id="queryServiceInfo" parameterType="java.lang.String" resultMap="serviceInfoEntity">
         SELECT * FROM diff_service_info
         WHERE `service_name`=#{serviceName}
+        limit 1
     </select>
 
     <insert id="insertServiceInfo" parameterType="com.xiaoju.basetech.entity.ServiceInfoEntity">
