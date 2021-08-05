@@ -357,7 +357,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                 cloneAndCompileCode(coverageReport);
                 if (coverageReport.getRequestStatus() != Constants.JobStatus.COMPILE_DONE.val()) {
                     log.info("{}计算覆盖率具体步骤...编译失败uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
-                    codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
+//                    codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                     return;
                 }
                 if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
@@ -365,12 +365,12 @@ public class CodeCovServiceImpl implements CodeCovService {
                     calculateDeployDiffMethods(coverageReport);
                     if (coverageReport.getRequestStatus() != Constants.JobStatus.DIFF_METHOD_DONE.val()) {
                         log.info("{}计算覆盖率具体步骤...计算增量代码失败，uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
-                        codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
+//                        codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                         return;
                     }
                 }
                 calculateEnvCov(coverageReport);
-                codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
+//                codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                 //调用magic接口，返回覆盖率信息
                 if(null != envCoverRequest.getSourceCode() &&envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
                     HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
