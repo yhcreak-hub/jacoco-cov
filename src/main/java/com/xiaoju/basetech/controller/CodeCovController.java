@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
+import java.util.Map;
 
 /**
  * @author guojinqiong
@@ -92,6 +93,21 @@ public class CodeCovController {
     public HttpResult<CoverResult> getEnvLocalCoverResult(@RequestBody @Valid LocalHostRequestParam localHostRequestParam) {
 
         return HttpResult.success(codeCovService.getLocalCoverResult(localHostRequestParam));
+
+    }
+
+    /**
+     * 获取commit信息
+     *
+     * @return
+     */
+    @RequestMapping(value = "/getCodeCommitsByTime", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+    @ResponseBody
+    public HttpResult<CommitResultEntity> getCodeCommitUsers(HttpServletRequest request , @RequestBody @Valid CodeCommitParam codeCommitParam) {
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            return HttpResult.permissionForbidden();
+        }
+        return HttpResult.success(codeCovService.getCodeCommitsByTime(codeCommitParam));
 
     }
 }

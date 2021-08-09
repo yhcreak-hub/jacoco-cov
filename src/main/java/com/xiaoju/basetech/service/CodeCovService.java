@@ -2,6 +2,8 @@ package com.xiaoju.basetech.service;
 
 import com.xiaoju.basetech.entity.*;
 
+import java.util.Map;
+
 
 /**
  * @author didi
@@ -66,4 +68,8 @@ public interface CodeCovService {
      */
     CoverResult getLocalCoverResult(LocalHostRequestParam localHostRequestParam);
 
+    /**
+     * 获取
+     */
+    CommitResultEntity getCodeCommitsByTime(CodeCommitParam codeCommitParam);
 }

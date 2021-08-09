@@ -8,6 +8,7 @@ package com.xiaoju.basetech.util;
 
 import com.jayway.jsonpath.JsonPath;
 import com.xiaoju.basetech.dao.ServiceInfoDao;
+import com.xiaoju.basetech.entity.CommitUserEntity;
 import com.xiaoju.basetech.entity.GitAuth;
 import com.xiaoju.basetech.entity.GitLabEntity;
 import com.xiaoju.basetech.entity.ServiceInfoEntity;
@@ -22,6 +23,8 @@ import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.lib.RepositoryCache;
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 import org.eclipse.jgit.util.FS;
+import org.gitlab4j.api.GitLabApi;
+import org.gitlab4j.api.models.Commit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +32,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Paths;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 @Component
 public class GitHandler {
@@ -130,6 +135,8 @@ public class GitHandler {
         }
         logger.info("git url is " + gitUrl);
         gitLabEntity.setGitSSHurl(gitUrl);
+        String gitWithNamespace = gitUrl.substring(gitUrl.lastIndexOf(":")+1,gitUrl.lastIndexOf("."));
+        gitLabEntity.setPathWithNamespace(gitWithNamespace);
         return gitLabEntity;
-}
+    }
 }

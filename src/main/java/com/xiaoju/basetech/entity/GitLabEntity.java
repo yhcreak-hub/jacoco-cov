@@ -27,4 +27,7 @@ public class GitLabEntity {
 
     //
     private String message;
+
+    //
+    private String pathWithNamespace;
 }

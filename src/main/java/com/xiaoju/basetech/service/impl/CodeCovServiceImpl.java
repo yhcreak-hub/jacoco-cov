@@ -11,7 +11,11 @@ import com.xiaoju.basetech.util.*;
 import jodd.io.FileUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.beanutils.BeanUtils;
+import org.gitlab4j.api.GitLabApi;
+import org.gitlab4j.api.GitLabApiException;
+import org.gitlab4j.api.models.Commit;
 import org.jacoco.core.tools.ExecFileLoader;
+import org.joda.time.DateTime;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
@@ -25,9 +29,9 @@ import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 import static com.xiaoju.basetech.util.Constants.*;
 
@@ -82,6 +86,13 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     @Autowired
     private CodeCovService codeCovService;
+
+    @Value(value = "${gitlab.token}" )
+    private String gitLabToken;
+
+    @Value(value = "${gitlab.url}" )
+    private String gitLabUrl;
+
     /**
      * 新增单元覆盖率增量覆盖率任务
      *
@@ -599,6 +610,79 @@ public class CodeCovServiceImpl implements CodeCovService {
         //todo
         return coverResult;
     }
+
+    /**
+     *
+     */
+    @Override
+    public CommitResultEntity getCodeCommitsByTime(CodeCommitParam codeCommitParam) {
+        if(null == codeCommitParam.getServiceName() ){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("serviceName wrong"));
+        }
+        if(null == codeCommitParam.getBranch() ){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("branch wrong"));
+        }
+        if(null == codeCommitParam.getStartTime() ){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("startTime wrong"));
+        }
+        if(null == codeCommitParam.getEndTime() ){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("endTime wrong"));
+        }
+        Set<String> username= new HashSet<>();
+        Map<String,CommitUserEntity> map = new HashMap<>();
+        CommitResultEntity commitResultEntity = new CommitResultEntity();
+        int totalLine = 0;
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String token = gitLabToken.substring(gitLabToken.lastIndexOf(":")+1);
+        try{
+            GitLabApi gitLabApi = new GitLabApi(gitLabUrl,token);
+            //起止时间
+            Date start = sdf.parse(codeCommitParam.getStartTime());
+            Date end = sdf.parse(codeCommitParam.getEndTime());
+            String idOrPath = "";
+            if(null!=codeCommitParam.getServiceName() && !"".equals(codeCommitParam.getServiceName())){
+                idOrPath = gitHandler.getGitLabInfo(codeCommitParam.getServiceName()).getPathWithNamespace();
+            }else{
+                log.error("参数错误:serviceName");
+                throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("serviceName"));
+            }
+                List<Commit> commits = gitLabApi.getCommitsApi().getCommits(idOrPath, codeCommitParam.getBranch(), start, end);
+                if(null == commits){
+                    System.out.println("commits is null");
+                    return null;
+                }
+                for (Commit commit : commits) {
+                    CommitUserEntity user = null;
+                    if (!username.contains(commit.getAuthorName())){
+                        user = new CommitUserEntity();
+                        user.setName(commit.getAuthorName());
+                        user.setAuthorEmail(commit.getAuthorEmail());
+                        user.setLine(0);
+                        user.setCommitTimes(0);
+                        map.put(commit.getAuthorName(),user);
+                        username.add(commit.getAuthorName());
+                    }else {
+                        user = map.get(commit.getAuthorName());
+                    }
+                    System.out.print(commit.getAuthorName()+sdf.format(commit.getCommittedDate()));
+                    commit = gitLabApi.getCommitsApi().getCommit(idOrPath, commit.getShortId());
+                    if(codeCommitParam.getIgMerge() && commit.getTitle().toLowerCase().contains("merge")){
+                        continue;
+                    }
+                    totalLine+=commit.getStats().getTotal();
+                    user.setLine(user.getLine()+commit.getStats().getTotal());
+                    user.setCommitTimes(user.getCommitTimes()+1);
+                    System.out.println("变更行数:"+commit.getStats().getTotal()+",累计变更行数："+user.getLine()+",累计提交次数："+user.getCommitTimes());
+                }
+                System.out.println(map);
+                commitResultEntity.setCommitUsers(map);
+                commitResultEntity.setTotalLine(totalLine);
+        }catch(Exception e){
+            System.out.println(e);
+        }
+        return commitResultEntity;
+    }
+
 
     /**
      * 拉取jacoco文件并转换为报告
