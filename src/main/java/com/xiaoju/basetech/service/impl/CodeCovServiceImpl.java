@@ -13,9 +13,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.beanutils.BeanUtils;
 import org.gitlab4j.api.GitLabApi;
 import org.gitlab4j.api.GitLabApiException;
+import org.gitlab4j.api.RepositoryApi;
+import org.gitlab4j.api.models.Application;
+import org.gitlab4j.api.models.Branch;
 import org.gitlab4j.api.models.Commit;
+import org.gitlab4j.api.models.CommitRef;
 import org.jacoco.core.tools.ExecFileLoader;
-import org.joda.time.DateTime;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
@@ -25,11 +28,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
-import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -622,14 +622,14 @@ public class CodeCovServiceImpl implements CodeCovService {
         if(null == codeCommitParam.getBranch() ){
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("branch wrong"));
         }
-        if(null == codeCommitParam.getStartTime() ){
-            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("startTime wrong"));
-        }
-        if(null == codeCommitParam.getEndTime() ){
-            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("endTime wrong"));
-        }
+//        if(null == codeCommitParam.getStartTime() ){
+//            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("startTime wrong"));
+//        }
+//        if(null == codeCommitParam.getEndTime() ){
+//            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("endTime wrong"));
+//        }
         Set<String> username= new HashSet<>();
-        Map<String,CommitUserEntity> map = new HashMap<>();
+        Map<String, CommitUserEntity> map = new HashMap<>();
         CommitResultEntity commitResultEntity = new CommitResultEntity();
         int totalLine = 0;
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -646,8 +646,8 @@ public class CodeCovServiceImpl implements CodeCovService {
                 log.error("参数错误:serviceName");
                 throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("serviceName"));
             }
-                List<Commit> commits = gitLabApi.getCommitsApi().getCommits(idOrPath, codeCommitParam.getBranch(), start, end);
-                if(null == commits){
+            List<Commit> commits = gitLabApi.getCommitsApi().getCommits(idOrPath, codeCommitParam.getBranch(), start, end);
+            if(null == commits){
                     System.out.println("commits is null");
                     return null;
                 }
@@ -679,6 +679,81 @@ public class CodeCovServiceImpl implements CodeCovService {
                 commitResultEntity.setTotalLine(totalLine);
         }catch(Exception e){
             System.out.println(e);
+        }
+        return commitResultEntity;
+    }
+
+    @Override
+    public CommitResultEntity getCodeCommitsByBranch(CodeCommitParam codeCommitParam){
+        String branch = codeCommitParam.getBranch();
+        Boolean ignoreMerge = codeCommitParam.getIgMerge();
+        Set<String> username = new HashSet<>();
+        Map<String, CommitUserEntity> map = new HashMap<>();
+        int totalLine = 0;
+        String token = gitLabToken.substring(gitLabToken.lastIndexOf(":")+1);
+        CommitResultEntity commitResultEntity = new CommitResultEntity();
+        int commitCount = 0;
+        try{
+            String projectIdOrPath = "";
+            if(null!=codeCommitParam.getServiceName() && !"".equals(codeCommitParam.getServiceName())){
+                projectIdOrPath = gitHandler.getGitLabInfo(codeCommitParam.getServiceName()).getPathWithNamespace();
+            }else{
+                log.error("参数错误:serviceName");
+                throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("serviceName"));
+            }
+            GitLabApi gitLabApi = new GitLabApi(gitLabUrl,token);
+            RepositoryApi repositoryApi = new RepositoryApi(gitLabApi);
+            Commit commit = repositoryApi.getBranch(projectIdOrPath,branch).getCommit();
+//            String baseSha = commit.getShortId();
+            while(true){
+                List<CommitRef> commitRefs = gitLabApi.getCommitsApi().getCommitRefs(projectIdOrPath,commit.getShortId());
+                Boolean haveBranch = false;
+                for(CommitRef commitRef : commitRefs){
+                    if(commitRef.getName().equals(branch)){
+                        haveBranch = true;
+                    }
+                    if(commitRef.getName().equals("master")){
+                        haveBranch = false;
+                        break;
+                    }
+                }
+                if(haveBranch){
+                    CommitUserEntity user = null;
+                    if (!username.contains(commit.getAuthorName())){
+                        user = new CommitUserEntity();
+                        user.setName(commit.getAuthorName());
+                        user.setAuthorEmail(commit.getAuthorEmail());
+                        user.setLine(0);
+                        user.setCommitTimes(0);
+                        map.put(commit.getAuthorName(),user);
+                        username.add(commit.getAuthorName());
+                    }else {
+                        user = map.get(commit.getAuthorName());
+                    }
+                    commitCount++;
+//                    commit = gitLabApi.getCommitsApi().getCommit(projectIdOrPath, commit.getShortId());
+                    if(ignoreMerge && commit.getTitle().toLowerCase().contains("merge")){
+                        if(commit.getParentIds().size()!=0){
+                            commit = gitLabApi.getCommitsApi().getCommit(projectIdOrPath,commit.getParentIds().get(0));
+                        }
+                        continue;
+                    }
+                    totalLine+=commit.getStats().getTotal();
+                    user.setLine(user.getLine()+commit.getStats().getTotal());
+                    user.setCommitTimes(user.getCommitTimes()+1);
+                    System.out.println("变更行数:"+commit.getStats().getTotal()+",累计变更行数："+user.getLine()+",累计提交次数："+user.getCommitTimes());
+                    if(commit.getParentIds().size()!=0){
+                        commit = gitLabApi.getCommitsApi().getCommit(projectIdOrPath,commit.getParentIds().get(0));
+                    }
+                }else
+                    break;
+            }
+            System.out.println("commitCounts = "+commitCount);
+            System.out.println(map);
+            commitResultEntity.setCommitUsers(map);
+            commitResultEntity.setTotalLine(totalLine);
+        } catch (GitLabApiException e) {
+            e.printStackTrace();
         }
         return commitResultEntity;
     }

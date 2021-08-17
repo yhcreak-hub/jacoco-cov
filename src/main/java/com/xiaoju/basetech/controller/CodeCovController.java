@@ -110,4 +110,14 @@ public class CodeCovController {
         return HttpResult.success(codeCovService.getCodeCommitsByTime(codeCommitParam));
 
     }
+
+    @RequestMapping(value = "/getCodeCommitsByBranch", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+    @ResponseBody
+    public HttpResult<CommitResultEntity> getCodeCommitByBranch(HttpServletRequest request , @RequestBody @Valid CodeCommitParam codeCommitParam) {
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            return HttpResult.permissionForbidden();
+        }
+        return HttpResult.success(codeCovService.getCodeCommitsByBranch(codeCommitParam));
+
+    }
 }

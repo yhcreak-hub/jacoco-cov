@@ -72,4 +72,10 @@ public interface CodeCovService {
      * 获取
      */
     CommitResultEntity getCodeCommitsByTime(CodeCommitParam codeCommitParam);
+
+    /**
+     *
+     */
+    CommitResultEntity getCodeCommitsByBranch(CodeCommitParam codeCommitParam);
+
 }
