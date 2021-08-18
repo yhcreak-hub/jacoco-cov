@@ -78,4 +78,13 @@ public interface CodeCovService {
      */
     CommitResultEntity getCodeCommitsByBranch(CodeCommitParam codeCommitParam);
 
+    /**
+     *
+     */
+    int collectGitCommitsInfo(String commitString);
+
+    /**
+     *
+     */
+    CommitResultEntity getCommitInfoByRef(String ref);
 }

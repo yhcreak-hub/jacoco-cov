@@ -1,13 +1,17 @@
 package com.xiaoju.basetech.service.impl;
 
 
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
 import com.google.common.base.Preconditions;
+import com.xiaoju.basetech.dao.CommitInfoDao;
 import com.xiaoju.basetech.dao.CoverageReportDao;
 import com.xiaoju.basetech.dao.DeployInfoDao;
 import com.xiaoju.basetech.dao.ServiceInfoDao;
 import com.xiaoju.basetech.entity.*;
 import com.xiaoju.basetech.service.CodeCovService;
 import com.xiaoju.basetech.util.*;
+import groovy.json.JsonToken;
 import jodd.io.FileUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.beanutils.BeanUtils;
@@ -86,6 +90,9 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     @Autowired
     private CodeCovService codeCovService;
+
+    @Autowired
+    private CommitInfoDao commitInfoDao;
 
     @Value(value = "${gitlab.token}" )
     private String gitLabToken;
@@ -622,12 +629,12 @@ public class CodeCovServiceImpl implements CodeCovService {
         if(null == codeCommitParam.getBranch() ){
             throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("branch wrong"));
         }
-//        if(null == codeCommitParam.getStartTime() ){
-//            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("startTime wrong"));
-//        }
-//        if(null == codeCommitParam.getEndTime() ){
-//            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("endTime wrong"));
-//        }
+        if(null == codeCommitParam.getStartTime() ){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("startTime wrong"));
+        }
+        if(null == codeCommitParam.getEndTime() ){
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("endTime wrong"));
+        }
         Set<String> username= new HashSet<>();
         Map<String, CommitUserEntity> map = new HashMap<>();
         CommitResultEntity commitResultEntity = new CommitResultEntity();
@@ -656,7 +663,6 @@ public class CodeCovServiceImpl implements CodeCovService {
                     if (!username.contains(commit.getAuthorName())){
                         user = new CommitUserEntity();
                         user.setName(commit.getAuthorName());
-                        user.setAuthorEmail(commit.getAuthorEmail());
                         user.setLine(0);
                         user.setCommitTimes(0);
                         map.put(commit.getAuthorName(),user);
@@ -723,7 +729,6 @@ public class CodeCovServiceImpl implements CodeCovService {
                     if (!username.contains(commit.getAuthorName())){
                         user = new CommitUserEntity();
                         user.setName(commit.getAuthorName());
-                        user.setAuthorEmail(commit.getAuthorEmail());
                         user.setLine(0);
                         user.setCommitTimes(0);
                         map.put(commit.getAuthorName(),user);
@@ -760,7 +765,66 @@ public class CodeCovServiceImpl implements CodeCovService {
         return commitResultEntity;
     }
 
+    /**
+     * 收集git webhook push info
+     * @param commitString
+     * @return
+     */
+    @Override
+    public int collectGitCommitsInfo(String commitString){
+        JSONObject jString = JsonUtils.toJsonObject(commitString);
+        CommitInfoDTO commitInfoDTO = new CommitInfoDTO();
+        try {
+            commitInfoDTO.setObjectKind(jString.getString("object_kind"));
+            commitInfoDTO.setUserName(jString.getString("user_name"));
+            commitInfoDTO.setPathWithNamespace(JsonUtils.toJsonObject(jString.getString("project")).getString("path_with_namespace"));
+            String ref = jString.getString("ref");
+            commitInfoDTO.setRef(ref.substring(ref.lastIndexOf("/") + 1));
+            commitInfoDTO.setProjectId(jString.getString("project_id"));
+            commitInfoDTO.setTotalCommitsCount(Integer.parseInt(jString.getString("total_commits_count")));
+//            JSONArray commits = JsonUtils.toJsonArray(jString.getString("commits"));
+//            JSONObject commit = JsonUtils.toJsonObject(commits.get(0).toString());
+//            JSONObject author = JsonUtils.toJsonObject(commit.getString("author"));
+//            commitInfoDTO.setAuthorName(author.getString("name"));
+//            commitInfoDTO.setCommitsId(commit.getString("id"));
+//            commitInfoDTO.setCommitsMessage(commit.getString("message"));
+//            commitInfoDTO.setCommitsTimestamp(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(commit.getString("timestamp")));
+        }catch(Exception e ){
+            System.out.println(e);
+        }
+        return commitInfoDao.insertCommitInfo(commitInfoDTO);
+    }
 
+
+    public CommitResultEntity getCommitInfoByRef(String ref){
+        CommitResultEntity commitResultEntity = new CommitResultEntity();
+        List<CommitInfoDTO> commitInfoDTOS = commitInfoDao.queryCommitInfo(ref);
+        Set<String> username= new HashSet<>();
+        Map<String, CommitUserEntity> map = new HashMap<>();
+        int totalLine=0;
+        for(CommitInfoDTO commitInfoDTO : commitInfoDTOS){
+            CommitUserEntity user = null;
+            String userName = commitInfoDTO.getUserName();
+            if (!username.contains(userName)){
+                user = new CommitUserEntity();
+                user.setName(userName);
+                user.setLine(0);
+                user.setCommitTimes(0);
+                map.put(userName,user);
+                username.add(userName);
+            }else {
+                user = map.get(userName);
+            }
+            totalLine+=commitInfoDTO.getTotalCommitsCount();
+            user.setLine(user.getLine()+commitInfoDTO.getTotalCommitsCount());
+            user.setCommitTimes(user.getCommitTimes()+1);
+            System.out.println("变更行数:"+commitInfoDTO.getTotalCommitsCount()+",累计变更行数："+user.getLine()+",累计提交次数："+user.getCommitTimes());
+        }
+        List<CommitUserEntity> commitUserEntities = FormUtils.mapToList(map);
+        commitResultEntity.setTotalLine(totalLine);
+        commitResultEntity.setCommitUsers(commitUserEntities);
+        return commitResultEntity;
+    }
     /**
      * 拉取jacoco文件并转换为报告
      */

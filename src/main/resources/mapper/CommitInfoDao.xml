@@ -1,0 +1,53 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xiaoju.basetech.dao.CommitInfoDao">
+    <resultMap id="commitInfoDTO" type="com.xiaoju.basetech.entity.CommitInfoDTO">
+        <result column="object_kind" property="objectKind"/>
+        <result column="user_name" property="userName"/>
+        <result column="project_id" property="projectId"/>
+        <result column="ref" property="ref"/>
+        <result column="total_commits_count" property="totalCommitsCount"/>
+        <result column="commits_id" property="commitsId"/>
+        <result column="commits_message" property="commitsMessage"/>
+        <result column="commits_timestamp" property="commitsTimestamp"/>
+        <result column="gmt_created" property="gmtCreated"/>
+        <result column="gmt_modified" property="gmtModified"/>
+    </resultMap>
+
+    <select id="queryCommitInfo" parameterType="java.lang.String" resultMap="commitInfoDTO">
+        SELECT * FROM commit_info
+        WHERE `ref`=#{ref}
+    </select>
+
+    <insert id="insertCommitInfo" parameterType="com.xiaoju.basetech.entity.CommitInfoDTO">
+        INSERT INTO commit_info(
+        `object_kind`,
+        `user_name`,
+        `project_id`,
+        `path_with_namespace`,
+        `ref`,
+        `total_commits_count`,
+        `commits_id`,
+        `commits_message`,
+        `commits_timestamp`
+        )VALUES (
+        #{commitInfoDTO.objectKind},
+        #{commitInfoDTO.userName},
+        #{commitInfoDTO.projectId},
+        #{commitInfoDTO.pathWithNamespace},
+        #{commitInfoDTO.ref},
+        #{commitInfoDTO.totalCommitsCount},
+        #{commitInfoDTO.commitsId},
+        #{commitInfoDTO.commitsMessage},
+        #{commitInfoDTO.commitsTimestamp}
+        )
+    </insert>
+<!--    <update id="updateServiceInfo" parameterType="com.xiaoju.basetech.entity.ServiceInfoEntity">-->
+<!--        UPDATE diff_service_info-->
+<!--        SET-->
+<!--        `sub_module`=#{serviceInfoEntity.subModule},-->
+<!--        `git_url`=#{serviceInfoEntity.gitUrl},-->
+<!--        `child_modules`=#{serviceInfoEntity.childModules}-->
+<!--        WHERE service_name=#{serviceInfoEntity.serviceName}-->
+<!--    </update>-->
+</mapper>

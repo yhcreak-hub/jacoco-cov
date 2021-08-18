@@ -7,7 +7,6 @@ public class CommitUserEntity {
     private String name;
     private int line;
     private int commitTimes;
-    private String authorEmail;
 
     @Override
     public String toString() {
@@ -15,7 +14,6 @@ public class CommitUserEntity {
                 "name='" + name + '\'' +
                 ", line=" + line +
                 ", commitTimes=" + commitTimes +
-                ", authorEmail=" + authorEmail +
                 '}';
     }
 //

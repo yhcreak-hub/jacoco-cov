@@ -120,4 +120,25 @@ public class CodeCovController {
         return HttpResult.success(codeCovService.getCodeCommitsByBranch(codeCommitParam));
 
     }
+
+    @RequestMapping(value = "/collectGitCommitsInfo", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+    @ResponseBody
+    public HttpResult<Integer> collectGitCommitsInfo(HttpServletRequest request, @RequestBody @Valid String  param) {
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            return HttpResult.permissionForbidden();
+        }
+        System.out.println("param  = " +param);
+        return HttpResult.success(codeCovService.collectGitCommitsInfo(param));
+    }
+
+    @RequestMapping(value = "/getCodeCommitsByRef", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
+    @ResponseBody
+    public HttpResult<CommitResultEntity> getCodeCommitsByRef(HttpServletRequest request,  @Valid String  ref) {
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            return HttpResult.permissionForbidden();
+        }
+        System.out.println("ref  = " +ref);
+        return HttpResult.success(codeCovService.getCommitInfoByRef(ref));
+    }
+
 }
