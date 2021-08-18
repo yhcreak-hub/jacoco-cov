@@ -4,10 +4,7 @@ import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
 import java.nio.charset.Charset;
-import java.util.HashMap;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 /**
  * @program: chase
@@ -52,6 +49,10 @@ public final class FormUtils {
             nameValuePairs.add(nameValuePair);
         }
         return String.join("&", nameValuePairs);
+    }
+
+    public static <T> List<T> mapToList(Map<String,T> map){
+        return new ArrayList(map.values());
     }
 
 }

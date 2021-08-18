@@ -675,8 +675,9 @@ public class CodeCovServiceImpl implements CodeCovService {
                     System.out.println("变更行数:"+commit.getStats().getTotal()+",累计变更行数："+user.getLine()+",累计提交次数："+user.getCommitTimes());
                 }
                 System.out.println(map);
-                commitResultEntity.setCommitUsers(map);
-                commitResultEntity.setTotalLine(totalLine);
+            List<CommitUserEntity> commitUserEntities = FormUtils.mapToList(map);
+            commitResultEntity.setCommitUsers(commitUserEntities);
+            commitResultEntity.setTotalLine(totalLine);
         }catch(Exception e){
             System.out.println(e);
         }
@@ -703,8 +704,8 @@ public class CodeCovServiceImpl implements CodeCovService {
             }
             GitLabApi gitLabApi = new GitLabApi(gitLabUrl,token);
             RepositoryApi repositoryApi = new RepositoryApi(gitLabApi);
-            Commit commit = repositoryApi.getBranch(projectIdOrPath,branch).getCommit();
-//            String baseSha = commit.getShortId();
+            Commit baseCommit = repositoryApi.getBranch(projectIdOrPath,branch).getCommit();
+            Commit commit = gitLabApi.getCommitsApi().getCommit(projectIdOrPath,baseCommit.getShortId());
             while(true){
                 List<CommitRef> commitRefs = gitLabApi.getCommitsApi().getCommitRefs(projectIdOrPath,commit.getShortId());
                 Boolean haveBranch = false;
@@ -750,7 +751,8 @@ public class CodeCovServiceImpl implements CodeCovService {
             }
             System.out.println("commitCounts = "+commitCount);
             System.out.println(map);
-            commitResultEntity.setCommitUsers(map);
+            List<CommitUserEntity> commitUserEntities = FormUtils.mapToList(map);
+            commitResultEntity.setCommitUsers(commitUserEntities);
             commitResultEntity.setTotalLine(totalLine);
         } catch (GitLabApiException e) {
             e.printStackTrace();
