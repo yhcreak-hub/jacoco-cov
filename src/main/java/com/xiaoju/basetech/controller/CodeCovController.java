@@ -124,7 +124,7 @@ public class CodeCovController {
     @RequestMapping(value = "/collectGitCommitsInfo", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
     @ResponseBody
     public HttpResult<Integer> collectGitCommitsInfo(HttpServletRequest request, @RequestBody @Valid String  param) {
-        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+        if(null==request.getHeader("X-Gitlab-Token") || !jacocoToken.equals(request.getHeader("X-Gitlab-Token").toLowerCase())){
             return HttpResult.permissionForbidden();
         }
         System.out.println("param  = " +param);

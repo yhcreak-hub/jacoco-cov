@@ -14,6 +14,9 @@ public class CommitInfoDTO {
     private String ref;
     @NotNull(message = "user_name can not be null")
     private String userName;
+    private String email;
+    private String authorName;
+    private String authorEmail;
     private String projectId;
     private String commitsId;
     private String commitsMessage;

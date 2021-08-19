@@ -23,6 +23,7 @@ import org.gitlab4j.api.models.Branch;
 import org.gitlab4j.api.models.Commit;
 import org.gitlab4j.api.models.CommitRef;
 import org.jacoco.core.tools.ExecFileLoader;
+import org.joda.time.DateTime;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.select.Elements;
@@ -776,19 +777,33 @@ public class CodeCovServiceImpl implements CodeCovService {
         CommitInfoDTO commitInfoDTO = new CommitInfoDTO();
         try {
             commitInfoDTO.setObjectKind(jString.getString("object_kind"));
-            commitInfoDTO.setUserName(jString.getString("user_name"));
+            commitInfoDTO.setUserName(jString.getString("user_username"));
+            commitInfoDTO.setEmail(jString.getString("email"));
             commitInfoDTO.setPathWithNamespace(JsonUtils.toJsonObject(jString.getString("project")).getString("path_with_namespace"));
             String ref = jString.getString("ref");
             commitInfoDTO.setRef(ref.substring(ref.lastIndexOf("/") + 1));
             commitInfoDTO.setProjectId(jString.getString("project_id"));
             commitInfoDTO.setTotalCommitsCount(Integer.parseInt(jString.getString("total_commits_count")));
-//            JSONArray commits = JsonUtils.toJsonArray(jString.getString("commits"));
-//            JSONObject commit = JsonUtils.toJsonObject(commits.get(0).toString());
-//            JSONObject author = JsonUtils.toJsonObject(commit.getString("author"));
-//            commitInfoDTO.setAuthorName(author.getString("name"));
-//            commitInfoDTO.setCommitsId(commit.getString("id"));
-//            commitInfoDTO.setCommitsMessage(commit.getString("message"));
-//            commitInfoDTO.setCommitsTimestamp(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").parse(commit.getString("timestamp")));
+            //收集commits信息
+            JSONArray commits = JsonUtils.toJsonArray(jString.getString("commits"));
+            JSONObject commit0 = JsonUtils.toJsonObject(commits.get(0).toString());
+            JSONObject author = JsonUtils.toJsonObject(commit0.getString("author"));
+            String authorName = author.getString("name");
+            String authorEmail = author.getString("email");
+            StringBuffer commitsId = new StringBuffer();
+            StringBuffer messages = new StringBuffer();
+            commitsId.append(commit0.getString("id").substring(0,8));
+            messages.append(commit0.get("message"));
+            for(int i=1;i<commits.size();i++){
+                JSONObject commit = JsonUtils.toJsonObject(commits.get(i).toString());
+                commitsId.append(","+commit.getString("id").substring(0,8));
+                messages.append(","+commit.getString("message"));
+            }
+            commitInfoDTO.setAuthorName(authorName);
+            commitInfoDTO.setAuthorEmail(authorEmail);
+            commitInfoDTO.setCommitsId(commitsId.toString());
+            commitInfoDTO.setCommitsMessage(messages.toString());
+            commitInfoDTO.setCommitsTimestamp(new Date());
         }catch(Exception e ){
             System.out.println(e);
         }
@@ -808,6 +823,7 @@ public class CodeCovServiceImpl implements CodeCovService {
             if (!username.contains(userName)){
                 user = new CommitUserEntity();
                 user.setName(userName);
+                user.setAuthorEmail(commitInfoDTO.getAuthorEmail());
                 user.setLine(0);
                 user.setCommitTimes(0);
                 map.put(userName,user);

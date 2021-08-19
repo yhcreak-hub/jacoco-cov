@@ -12,6 +12,9 @@
         <result column="commits_timestamp" property="commitsTimestamp"/>
         <result column="gmt_created" property="gmtCreated"/>
         <result column="gmt_modified" property="gmtModified"/>
+        <result column="author_name" property="authorName"/>
+        <result column="author_email" property="authorEmail"/>
+        <result column="email" property="email"/>
     </resultMap>
 
     <select id="queryCommitInfo" parameterType="java.lang.String" resultMap="commitInfoDTO">
@@ -23,6 +26,9 @@
         INSERT INTO commit_info(
         `object_kind`,
         `user_name`,
+        `author_name`,
+        `author_email`,
+        `email`,
         `project_id`,
         `path_with_namespace`,
         `ref`,
@@ -33,6 +39,9 @@
         )VALUES (
         #{commitInfoDTO.objectKind},
         #{commitInfoDTO.userName},
+        #{commitInfoDTO.authorName},
+        #{commitInfoDTO.authorEmail},
+        #{commitInfoDTO.email},
         #{commitInfoDTO.projectId},
         #{commitInfoDTO.pathWithNamespace},
         #{commitInfoDTO.ref},
