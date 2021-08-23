@@ -4,6 +4,7 @@
     <resultMap id="commitInfoDTO" type="com.xiaoju.basetech.entity.CommitInfoDTO">
         <result column="object_kind" property="objectKind"/>
         <result column="user_name" property="userName"/>
+        <result column="project_name" property="projectName"/>
         <result column="project_id" property="projectId"/>
         <result column="ref" property="ref"/>
         <result column="total_commits_count" property="totalCommitsCount"/>
@@ -17,9 +18,10 @@
         <result column="email" property="email"/>
     </resultMap>
 
-    <select id="queryCommitInfo" parameterType="java.lang.String" resultMap="commitInfoDTO">
+    <select id="queryCommitInfo"  resultMap="commitInfoDTO">
         SELECT * FROM commit_info
         WHERE `ref`=#{ref}
+        AND `project_name`=#{projectName}
     </select>
 
     <insert id="insertCommitInfo" parameterType="com.xiaoju.basetech.entity.CommitInfoDTO">
@@ -29,6 +31,7 @@
         `author_name`,
         `author_email`,
         `email`,
+        `project_name`,
         `project_id`,
         `path_with_namespace`,
         `ref`,
@@ -42,6 +45,7 @@
         #{commitInfoDTO.authorName},
         #{commitInfoDTO.authorEmail},
         #{commitInfoDTO.email},
+        #{commitInfoDTO.projectName},
         #{commitInfoDTO.projectId},
         #{commitInfoDTO.pathWithNamespace},
         #{commitInfoDTO.ref},

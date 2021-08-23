@@ -7,6 +7,7 @@ import java.util.Date;
 
 @Data
 public class CommitInfoDTO {
+    private String projectName;
     @NotNull(message = "object_kind can not be null")
     private String objectKind;
     private String pathWithNamespace;

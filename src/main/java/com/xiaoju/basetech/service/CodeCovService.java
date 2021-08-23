@@ -86,5 +86,5 @@ public interface CodeCovService {
     /**
      *
      */
-    CommitResultEntity getCommitInfoByRef(String ref);
+    CommitResultEntity getCommitInfoByRef(String projectName,String ref);
 }

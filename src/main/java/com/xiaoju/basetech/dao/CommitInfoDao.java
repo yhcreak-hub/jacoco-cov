@@ -22,7 +22,7 @@ public interface CommitInfoDao {
      * @param ref
      * @return
      */
-    List<CommitInfoDTO> queryCommitInfo(@Param("ref") String ref);
+    List<CommitInfoDTO> queryCommitInfo(@Param("projectName") String projectName,@Param("ref") String ref);
 
 //    /**
 //     *

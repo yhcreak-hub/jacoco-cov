@@ -784,6 +784,8 @@ public class CodeCovServiceImpl implements CodeCovService {
             commitInfoDTO.setRef(ref.substring(ref.lastIndexOf("/") + 1));
             commitInfoDTO.setProjectId(jString.getString("project_id"));
             commitInfoDTO.setTotalCommitsCount(Integer.parseInt(jString.getString("total_commits_count")));
+            JSONObject project = JsonUtils.toJsonObject(jString.getString("project"));
+            String projectName = project.getString("name");
             //收集commits信息
             JSONArray commits = JsonUtils.toJsonArray(jString.getString("commits"));
             JSONObject commit0 = JsonUtils.toJsonObject(commits.get(0).toString());
@@ -799,6 +801,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                 commitsId.append(","+commit.getString("id").substring(0,8));
                 messages.append(","+commit.getString("message"));
             }
+            commitInfoDTO.setProjectName(projectName);
             commitInfoDTO.setAuthorName(authorName);
             commitInfoDTO.setAuthorEmail(authorEmail);
             commitInfoDTO.setCommitsId(commitsId.toString());
@@ -811,9 +814,9 @@ public class CodeCovServiceImpl implements CodeCovService {
     }
 
 
-    public CommitResultEntity getCommitInfoByRef(String ref){
+    public CommitResultEntity getCommitInfoByRef(String projectName,String ref){
         CommitResultEntity commitResultEntity = new CommitResultEntity();
-        List<CommitInfoDTO> commitInfoDTOS = commitInfoDao.queryCommitInfo(ref);
+        List<CommitInfoDTO> commitInfoDTOS = commitInfoDao.queryCommitInfo(projectName,ref);
         Set<String> username= new HashSet<>();
         Map<String, CommitUserEntity> map = new HashMap<>();
         int totalLine=0;
