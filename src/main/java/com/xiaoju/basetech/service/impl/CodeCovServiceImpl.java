@@ -799,7 +799,6 @@ public class CodeCovServiceImpl implements CodeCovService {
             for(int i=1;i<commits.size();i++){
                 JSONObject commit = JsonUtils.toJsonObject(commits.get(i).toString());
                 commitsId.append(","+commit.getString("id").substring(0,8));
-                messages.append(","+commit.getString("message"));
             }
             commitInfoDTO.setProjectName(projectName);
             commitInfoDTO.setAuthorName(authorName);
