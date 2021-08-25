@@ -2,9 +2,6 @@ package com.xiaoju.basetech.service;
 
 import com.xiaoju.basetech.entity.*;
 
-import java.util.Map;
-
-
 /**
  * @author didi
  */
@@ -64,27 +61,35 @@ public interface CodeCovService {
      *
      * @param localHostRequestParam
      * @return
-     * @throws Exception
      */
     CoverResult getLocalCoverResult(LocalHostRequestParam localHostRequestParam);
 
     /**
-     * 获取
+     * 根据时间获取代码提交信息
+     * @param codeCommitParam
+     * @return
      */
     CommitResultEntity getCodeCommitsByTime(CodeCommitParam codeCommitParam);
 
     /**
-     *
+     * 根据分支获取代码提交信息
+     * @param codeCommitParam
+     * @return
      */
     CommitResultEntity getCodeCommitsByBranch(CodeCommitParam codeCommitParam);
 
     /**
-     *
+     * 接受webhook git events 信息
+     * @param commitString
+     * @return
      */
     int collectGitCommitsInfo(String commitString);
 
     /**
-     *
+     * 根据应用和分支从库中获取代码提交信息
+     * @param projectName
+     * @param ref
+     * @return
      */
     CommitResultEntity getCommitInfoByRef(String projectName,String ref);
 }
