@@ -1,16 +1,18 @@
-package com.xiaoju.basetech.controller;
+package com.xiaoju.basetech.gitLabApiTest;
 
 import org.gitlab4j.api.GitLabApi;
 import org.gitlab4j.api.RepositoryApi;
 import org.gitlab4j.api.models.Commit;
 import org.gitlab4j.api.models.Member;
+import org.junit.Test;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class TestGitLabApi {
 
-    public static void main(String[] args) {
+    @Test
+    public void test(){
         String idOrPath="7215";
         String branch="20210723_feature_srcd_c_V1.0";
         String startTime="2021-7-23 00:00:00";

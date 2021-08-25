@@ -23,8 +23,6 @@ import org.eclipse.jgit.lib.Ref;
 import org.eclipse.jgit.lib.RepositoryCache;
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 import org.eclipse.jgit.util.FS;
-import org.gitlab4j.api.GitLabApi;
-import org.gitlab4j.api.models.Commit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,18 +30,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.nio.file.Paths;
-import java.text.SimpleDateFormat;
-import java.util.*;
+
 
 @Component
 public class GitHandler {
     static final Logger logger = LoggerFactory.getLogger(GitHandler.class);
 
-//    @Value(value = "${gitlab.username}")
-//    private  String username;
-//
-//    @Value(value = "${gitlab.password}")
-//    private  String password;
+
     @Value(value = "${gitlab.token}")
     private String accessToken;
 
@@ -60,6 +53,14 @@ public class GitHandler {
     private ServiceInfoDao serviceInfoDao;
 
 
+    /**
+     *
+     * @param gitUrl
+     * @param codePath
+     * @param commitId
+     * @return
+     * @throws GitAPIException
+     */
     public Git cloneRepository(String gitUrl, String codePath, String commitId) throws GitAPIException {
         Git git = Git.cloneRepository()
                 .setURI(gitUrl)
@@ -72,6 +73,12 @@ public class GitHandler {
         return git;
     }
 
+    /**
+     *
+     * @param git
+     * @param branch
+     * @return
+     */
     private static Ref checkoutBranch(Git git, String branch) {
         try {
             return git.checkout()
@@ -97,7 +104,14 @@ public class GitHandler {
         }
     }
 
-    //token方式下载代码
+    /**
+     * token方式下载代码
+     * @param gitUrl
+     * @param localPath
+     * @param branch
+     * @return
+     * @throws Exception
+     */
     public int cloneByToken(String gitUrl, String localPath, String branch) throws Exception {
         StringBuilder stringBuilder = new StringBuilder();
         if(gitUrl.startsWith("https")){
@@ -108,7 +122,11 @@ public class GitHandler {
         return CmdExecutor.executeCmd(new String[]{stringBuilder.toString()},600000L);
     }
 
-    //根据应用名获取git全路径
+    /**
+     * 根据应用名获取git全路径
+     * @param serviceName
+     * @return
+     */
     public GitLabEntity  getGitLabInfo(String serviceName){
         String gitUrl = "";
           //diff_service_info建好后可以放开

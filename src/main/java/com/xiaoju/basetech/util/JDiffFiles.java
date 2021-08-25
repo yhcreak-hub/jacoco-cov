@@ -44,17 +44,10 @@ public class JDiffFiles {
             coverageReport.setErrMsg("两个commitid一致,没有增量代码");
             coverageReport.setRequestStatus(Constants.JobStatus.NODIFF.val());
             coverageReport.setReportUrl(Constants.NO_DIFFCODE_REPORT);
-//            coverageReport.setLineCoverage((double) 100);
-//            coverageReport.setBranchCoverage((double) 100);
-//            coverageReport.setInsCoverage((double) 100);
-//            coverageReport.setMethodCoverage((double) 100);
-//            coverageReport.setClassCoverage((double) 100);
-//            coverageReport.setCxtyCoverage((double) 100);
             return map;
         }
         try {
-//            File newF = new File(coverageReport.getNowLocalPath()+coverageReport.getSubModule());
-//            File oldF = new File(coverageReport.getBaseLocalPath()+coverageReport.getSubModule());
+
             File newF = new File(coverageReport.getNowLocalPath());
             File oldF = new File(coverageReport.getBaseLocalPath());
             Git newGit;
@@ -102,12 +95,6 @@ public class JDiffFiles {
                 }
             }
             if (map.isEmpty()) {
-//                coverageReport.setLineCoverage((double) 100);
-//                coverageReport.setBranchCoverage((double) 100);
-//                coverageReport.setInsCoverage((double) 100);
-//                coverageReport.setMethodCoverage((double) 100);
-//                coverageReport.setClassCoverage((double) 100);
-//                coverageReport.setCxtyCoverage((double) 100);
                 coverageReport.setRequestStatus(Constants.JobStatus.SUCCESS.val());
                 coverageReport.setReportUrl(Constants.NO_DIFFCODE_REPORT);
                 // 删除下载的代码

@@ -17,6 +17,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class CmdExecutor {
 
+    private CmdExecutor(){}
     private static final Logger LOG = LoggerFactory.getLogger(CmdExecutor.class);
 
     private static AtomicInteger counter = new AtomicInteger(0);
