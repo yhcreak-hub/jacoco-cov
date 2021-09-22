@@ -464,7 +464,10 @@ public class CodeCovServiceImpl implements CodeCovService {
                     builder.append("--diffFile " + coverageReport.getDiffMethod());
 
                 }
-                builder.append(" --html ./jacocoreport/ --encoding utf-8 --name " + reportName + ">>" + logFile);
+                builder.append(" --html ./jacocoreport/ --encoding utf-8 --name " + reportName );
+                builder.append(" --xml ./xmlreport.xml ");
+                builder.append(" --csv ./csvreport.csv" + ">>" + logFile);
+
                 int covExitCode = CmdExecutor.executeCmd(new String[]{"cd " +subModulePath + "&&" + builder.toString()}, CMD_TIMEOUT);
                 File reportFile = new File(subModulePath + "/jacocoreport/index.html");
                 if (covExitCode == 0 && reportFile.exists()) {
