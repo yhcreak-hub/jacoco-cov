@@ -42,9 +42,8 @@ import static com.xiaoju.basetech.util.Constants.*;
 
 
 /**
- * @description:
- * @author: gaoweiwei_v
- * @time: 2019/7/9 3:26 PM
+ * @description: 实现类
+ * @author: didi
  */
 @Slf4j
 @Service
@@ -254,6 +253,10 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     }
 
+    /**
+     * 计算增量方法
+     * @param coverageReport
+     */
     @Override
     public void calculateDeployDiffMethods(CoverageReportEntity coverageReport) {
         // 计算增量方法
@@ -263,6 +266,10 @@ public class CodeCovServiceImpl implements CodeCovService {
         coverageReportDao.updateCoverageReportByReport(coverageReport);
     }
 
+    /**
+     * 下载代码并编译
+     * @param coverageReport
+     */
     @Override
     public void cloneAndCompileCode(CoverageReportEntity coverageReport) {
         // 下载代码
@@ -302,6 +309,7 @@ public class CodeCovServiceImpl implements CodeCovService {
     }
 
     /**
+     * 触发覆盖率统计
      * @param envCoverRequest
      */
 
@@ -376,7 +384,6 @@ public class CodeCovServiceImpl implements CodeCovService {
                 cloneAndCompileCode(coverageReport);
                 if (coverageReport.getRequestStatus() != Constants.JobStatus.COMPILE_DONE.val()) {
                     log.info("{}计算覆盖率具体步骤...编译失败uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
-//                    codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                     return;
                 }
                 if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
@@ -384,12 +391,10 @@ public class CodeCovServiceImpl implements CodeCovService {
                     calculateDeployDiffMethods(coverageReport);
                     if (coverageReport.getRequestStatus() != Constants.JobStatus.DIFF_METHOD_DONE.val()) {
                         log.info("{}计算覆盖率具体步骤...计算增量代码失败，uuid={}", Thread.currentThread().getName(), coverageReport.getUuid());
-//                        codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                         return;
                     }
                 }
                 calculateEnvCov(coverageReport);
-//                codeCloneExecutor.deleteDir(CODE_ROOT+coverageReport.getUuid());
                 //调用magic接口，返回覆盖率信息
                 if(null != envCoverRequest.getSourceCode() &&envCoverRequest.getSourceCode().toLowerCase().equals("magic")){
                     HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
@@ -562,7 +567,6 @@ public class CodeCovServiceImpl implements CodeCovService {
                         if (result[0] > 0) {
                             coverageReport.setReportUrl(LocalIpUtils.getTomcatBaseUrl() + uuid + "/index.html");
                             coverageReport.setRequestStatus(Constants.JobStatus.SUCCESS.val());
-//                            FileUtil.cleanDir(new File(coverageReport.getNowLocalPath()).getParent());
                             CmdExecutor.executeCmd(new String[]{"cp -r " + JACOCO_RESOURE_PATH + " " + REPORT_PATH + uuid}, CMD_TIMEOUT);
                             coverageReport.setLineCoverage(Double.valueOf(result[2]));
                             coverageReport.setBranchCoverage(Double.valueOf(result[1]));
@@ -619,8 +623,11 @@ public class CodeCovServiceImpl implements CodeCovService {
         return coverResult;
     }
 
+
     /**
-     *
+     * 根据时间获取代码提交信息
+     * @param codeCommitParam
+     * @return
      */
     @Override
     public CommitResultEntity getCodeCommitsByTime(CodeCommitParam codeCommitParam) {
@@ -691,6 +698,11 @@ public class CodeCovServiceImpl implements CodeCovService {
         return commitResultEntity;
     }
 
+    /**
+     * 根据分支获取代码提交信息
+     * @param codeCommitParam
+     * @return
+     */
     @Override
     public CommitResultEntity getCodeCommitsByBranch(CodeCommitParam codeCommitParam){
         String branch = codeCommitParam.getBranch();
@@ -796,10 +808,11 @@ public class CodeCovServiceImpl implements CodeCovService {
             StringBuffer messages = new StringBuffer();
             commitsId.append(commit0.getString("id").substring(0,8));
             messages.append(commit0.get("message"));
-            for(int i=1;i<commits.size();i++){
-                JSONObject commit = JsonUtils.toJsonObject(commits.get(i).toString());
-                commitsId.append(","+commit.getString("id").substring(0,8));
-            }
+//            for(int i=1;i<commits.size();i++){
+//                JSONObject commit = JsonUtils.toJsonObject(commits.get(i).toString());
+//                commitsId.append(","+commit.getString("id").substring(0,8));
+//                messages.append(","+commit.getString("message"));
+//            }
             commitInfoDTO.setProjectName(projectName);
             commitInfoDTO.setAuthorName(authorName);
             commitInfoDTO.setAuthorEmail(authorEmail);
@@ -813,6 +826,12 @@ public class CodeCovServiceImpl implements CodeCovService {
     }
 
 
+    /**
+     * 根据应用及分支获取DB中代码提交信息
+     * @param projectName
+     * @param ref
+     * @return
+     */
     public CommitResultEntity getCommitInfoByRef(String projectName,String ref){
         CommitResultEntity commitResultEntity = new CommitResultEntity();
         List<CommitInfoDTO> commitInfoDTOS = commitInfoDao.queryCommitInfo(projectName,ref);
@@ -843,8 +862,13 @@ public class CodeCovServiceImpl implements CodeCovService {
         commitResultEntity.setCommitUsers(commitUserEntities);
         return commitResultEntity;
     }
+
     /**
      * 拉取jacoco文件并转换为报告
+     * @param localHostRequestParam
+     * @param diffFiles
+     * @param subModule
+     * @return
      */
     private CoverResult pullExecFile(LocalHostRequestParam localHostRequestParam, String diffFiles, String subModule) {
         String reportName = "ManualDiffCoverage";
@@ -973,6 +997,11 @@ public class CodeCovServiceImpl implements CodeCovService {
         }
     }
 
+    /**
+     * 合并exec文件
+     * @param ExecFiles
+     * @param NewFileName
+     */
     private void mergeExec(List<String> ExecFiles, String NewFileName) {
         ExecFileLoader execFileLoader = new ExecFileLoader();
         try {

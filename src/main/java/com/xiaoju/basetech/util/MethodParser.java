@@ -43,19 +43,6 @@ public class MethodParser {
 
 
 
-    public static void main(String[] args){
-        String file="/Users/didi/IdeaProjects/super-jacoco/clonecode/1581780948510/8b2c3257b672041b5dc272f19fdab45410301c5e/rollsroyce-biz/src/main/java/com/xiaoju/automarket/energy/rollsroyce/biz/flow/OrderFlow.java";
-        MethodParser parser=new MethodParser();
-        try {
-         //   parser.parseMethodsMd5(file);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        String ll="/Users/didi/IdeaProjects/super-jacoco/clonecode/1582023571353/8b2c3257b672041b5dc272f19fdab45410301c5e/rollsroyce-biz/src/main/java/";
-        System.out.println(ll.replace("/src/main/java/","/target/"));
-
-    }
-
     private class MethodMd5Visitor extends VoidVisitorAdapter<Void> {
         @Override
         public void visit(MethodDeclaration n, Void arg) {

@@ -34,8 +34,8 @@ import java.util.Map;
  * @create: 2018/11/13
  **/
 public final class HttpUtils {
-
-        private static final Logger logger = LoggerFactory.getLogger("factory");
+    private HttpUtils(){}
+    private static final Logger logger = LoggerFactory.getLogger("factory");
 //    private static final Logger logger = LoggerFactory.getLogger(HttpUtils.class.getSimpleName());
     private static final CookieStore cookieStore = new BasicCookieStore();
     private static final HttpClientContext httpClientContext = new HttpClientContext();
