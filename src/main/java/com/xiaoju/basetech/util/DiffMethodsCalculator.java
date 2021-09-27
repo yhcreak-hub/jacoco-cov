@@ -1,4 +1,4 @@
-package com.xiaoju.basetech.service.impl;
+package com.xiaoju.basetech.util;
 
 import com.xiaoju.basetech.entity.CoverageReportEntity;
 import com.xiaoju.basetech.util.JDiffFiles;
@@ -37,6 +37,14 @@ public class DiffMethodsCalculator {
         log.info("uuid={} 增量计算耗时：{}", coverageReport.getUuid(), (System.currentTimeMillis() - s));
     }
 
+    /**
+     *
+     * @param baseVersionPath
+     * @param nowVersionPath
+     * @param baseVersion
+     * @param nowVersion
+     * @return
+     */
     public String executeDiffMethodsForEnv(String baseVersionPath, String nowVersionPath, String baseVersion, String nowVersion) {
         if (baseVersionPath.equals(nowVersionPath)) {
             return null;
