@@ -9,8 +9,8 @@ import java.util.*;
 /**
  * @program:
  * @description:
- * @author: Yuxiang.Fang
- * @create: 2018/11/13
+ * @author:
+ * @create:
  **/
 public final class FormUtils {
     private static final Charset CHARSET = Charset.forName("UTF-8");
@@ -54,5 +54,9 @@ public final class FormUtils {
     public static <T> List<T> mapToList(Map<String,T> map){
         return new ArrayList(map.values());
     }
+
+//    public static List<String> mapListToList(Map<String,List<String>> mapList){
+//
+//    }
 
 }

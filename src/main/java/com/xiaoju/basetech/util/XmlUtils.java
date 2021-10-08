@@ -1,13 +1,30 @@
 package com.xiaoju.basetech.util;
 
+import com.xiaoju.basetech.entity.ErrorCode;
+import com.xiaoju.basetech.entity.ResponseException;
 import lombok.extern.log4j.Log4j2;
+import org.apache.coyote.http2.StreamException;
 import org.dom4j.*;
 import org.dom4j.io.SAXReader;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.xml.sax.EntityResolver;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
+
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.IOException;
 import java.util.*;
 
 @Log4j2
+@Component
 public class XmlUtils {
+    @Value(value = "impl")
+    private String packageReg;
+
+    @Value(value = "<init>,tostring,<clinit>")
+    private String methodReg;
     //test xml
     //private static String filename = "/Users/apple/super-jacoco/clonecode/jacocoxmlreporttest7/release_module-hcare-web_yeal_20210909/test.xml";
     /**
@@ -16,7 +33,7 @@ public class XmlUtils {
      * @param isCovered 0：未覆盖方法，1：已经覆盖方法
      * @return 返回包、类及方法
      */
-    public Map<String , Map<String , List<String>>> parserXml(String filename, String isCovered) {
+    public  Map<String , Map<String , List<String>>> parserXml(String filename, String isCovered) {
         File inputXml = new File(filename);
         SAXReader saxReader = new SAXReader();
         Map<String , Map<String , List<String>>> packageMap = new HashMap<>();
@@ -25,18 +42,18 @@ public class XmlUtils {
             Element root = document.getRootElement();
             for (Iterator i = root.elementIterator(); i.hasNext(); ) {
                 Element element = (Element) i.next();
-                if(element.getName().equals("package")){
+                if(checkElement(element)){
                     Map<String,List<String>> classMap = new HashMap<>();
                     for (Iterator j = element.elementIterator(); j.hasNext(); ) {
                         Element node = (Element) j.next();
-                        if(node.getName().equals("class")){
+                        if(checkElement(node)){
                             List<String> list = new ArrayList<>();
                             for(Iterator m = node.elementIterator(); m.hasNext();){
                                 Element method = (Element)m.next();
-                                if(method.getName().equals("method") && !method.attributeValue("name").equals("<init>")){
+                                if(checkElement(method)){
                                     for(Iterator t = method.elementIterator(); t.hasNext();){
                                         Element type = (Element)t.next();
-                                        if(type.getName().equals("counter") && type.attributeValue("type").equals("METHOD")){
+                                        if(checkElement(type)){
                                             //如果入参在规定内，则按照规定返回，否则返回全部，0：未覆盖，1：覆盖
                                             if(Arrays.asList("0","1").contains(isCovered)){
                                                 if(type.attributeValue("covered").equals(isCovered))
@@ -69,6 +86,12 @@ public class XmlUtils {
         return packageMap;
     }
 
+    class IgnoreDTDEntityResolver implements EntityResolver {
+        @Override
+        public InputSource resolveEntity(String arg0, String arg1) throws SAXException, IOException {
+            return new InputSource(new ByteArrayInputStream("<?xml version='1.0' encoding='UTF-8'?>".getBytes()));
+        }
+    }
     /**
      *
      * @param filename
@@ -76,35 +99,43 @@ public class XmlUtils {
      * @return 返回类及方法列表
      */
     public Map<String,List<String>> parserXml2(String filename , String isCovered) {
-        File inputXml = new File(filename);
+
         SAXReader saxReader = new SAXReader();
         Map<String,List<String>> classMap = new HashMap<>();
+        File inputXml = new File(filename);
+        if(!inputXml.exists())
+        {
+            log.error("xmlreport 不存在 , 请重新触发jacoco覆盖率执行生成最新报告");
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("uuid"));
 
+        }
         try {
+
+            saxReader.setEntityResolver(new IgnoreDTDEntityResolver());
             Document document = saxReader.read(inputXml);
             Element root = document.getRootElement();
             for (Iterator i = root.elementIterator(); i.hasNext(); ) {
                 Element element = (Element) i.next();
-                if(element.getName().equals("package")){
+                if(checkElement(element)){
                     for (Iterator j = element.elementIterator(); j.hasNext(); ) {
                         Element node = (Element) j.next();
-                        if(node.getName().equals("class")){
+                        if(checkElement(node)){
                             List<String> list = new ArrayList<>();
                             for(Iterator m = node.elementIterator(); m.hasNext();){
                                 Element method = (Element)m.next();
-                                if(method.getName().equals("method") && !method.attributeValue("name").equals("<init>")){
+                                if(checkElement(method)){
                                     for(Iterator t = method.elementIterator(); t.hasNext();){
                                         Element type = (Element)t.next();
-                                        if(type.getName().equals("counter") && type.attributeValue("type").equals("METHOD")){
+                                        if(checkElement(type)){
                                             //如果入参在规定内，则按照规定返回，否则返回全部，0：未覆盖，1：覆盖
                                             if(Arrays.asList("0","1").contains(isCovered)){
                                                 if(type.attributeValue("covered").equals(isCovered))
                                                 {
-                                                    list.add(method.attributeValue("name"));
+                                                    list.add(method.attributeValue("name")+getMethodArgs(method.attributeValue("desc")));
                                                 }
                                             }
                                             else
-                                                list.add(method.attributeValue("name"));
+                                                list.add(method.attributeValue("name")+getMethodArgs(method.attributeValue("desc")));
                                         }
                                     }
                                 }
@@ -122,5 +153,68 @@ public class XmlUtils {
             log.error(e.getMessage());
         }
         return classMap;
+    }
+
+    /**
+     * 校验节点信息
+     * @param element
+     * @return
+     */
+    public Boolean checkElement(Element element){
+        Boolean blean = Boolean.FALSE;
+        List<String> packageList = Arrays.asList(packageReg.split(","));
+        List<String> methodList = Arrays.asList(methodReg.split(","));
+
+        String elName = element.getName().toLowerCase();
+        if(elName.equals("package")){
+            for(String list : packageList){
+                if(element.attributeValue("name").toLowerCase().contains(list)){
+                    blean = Boolean.TRUE;
+                    break;
+                }
+            }
+        }
+        else if(elName.equals("class")){
+            if(element.attributeValue(("name")).endsWith("Impl")){
+                blean = Boolean.TRUE;
+            }
+        }
+        else if(elName.equals("method")){
+            blean = Boolean.TRUE;
+            for(String list : methodList){
+                if(element.attributeValue("name").toLowerCase().equals(list)){
+                    blean = Boolean.FALSE;
+                    break;
+                }
+            }
+        }
+        else if(elName.equals("counter")){
+            if(element.attributeValue("type").toLowerCase().equals("method")){
+                blean = Boolean.TRUE;
+            }
+        }
+        return blean;
+    }
+
+    /**
+     * 返回方法入参
+     * @param desc
+     * @return
+     * @TODO 多个入参情况
+     */
+    public String getMethodArgs(String desc){
+        if(desc.startsWith("()")){
+            return "()";
+        }
+        String args = desc.substring(desc.indexOf("(")+2,desc.indexOf(")"));
+        List<String> list = Arrays.asList(args.split(";"));
+        StringBuffer sb = new StringBuffer();
+        sb.append("(");
+        for(String l : list){
+            sb.append(l.substring(l.lastIndexOf("/")+1));
+        }
+        sb.append(")");
+
+        return sb.toString();
     }
 }

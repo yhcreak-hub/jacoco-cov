@@ -1,5 +1,6 @@
 package com.xiaoju.basetech.gitLabApiTest;
 
+import com.xiaoju.basetech.BaseTest;
 import org.gitlab4j.api.GitLabApi;
 import org.gitlab4j.api.RepositoryApi;
 import org.gitlab4j.api.models.Commit;
@@ -9,7 +10,7 @@ import org.junit.Test;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-public class TestGitLabApi {
+public class TestGitLabApi extends BaseTest {
 
     @Test
     public void test(){

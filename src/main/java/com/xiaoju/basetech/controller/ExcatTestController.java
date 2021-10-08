@@ -1,0 +1,37 @@
+package com.xiaoju.basetech.controller;
+
+
+import com.xiaoju.basetech.entity.GetApiParam;
+import com.xiaoju.basetech.entity.HttpResult;
+import com.xiaoju.basetech.service.ExactTestService;
+import lombok.extern.log4j.Log4j2;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.validation.Valid;
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping(value = "/excat")
+@Log4j2
+public class ExcatTestController {
+    @Autowired
+    private ExactTestService exactTestService;
+
+    @Value(value = "${jacoco.token}")
+    private String jacocoToken;
+    @PostMapping(value = "/getApi")
+    public HttpResult<Map<String,List<String>>> getApi(HttpServletRequest request , @RequestBody @Valid GetApiParam getApiParam){
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            log.warn("token wrong");
+            return HttpResult.permissionForbidden();
+        }
+        return HttpResult.success(exactTestService.getApi(getApiParam));
+    }
+}
