@@ -3,6 +3,7 @@ package com.xiaoju.basetech.service.impl;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
+import com.xiaoju.basetech.dao.CovApiMethodContrastDao;
 import com.xiaoju.basetech.dao.DeployInfoDao;
 import com.xiaoju.basetech.entity.*;
 import com.xiaoju.basetech.service.ExactTestService;
@@ -16,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 @Log4j2
 @Service
@@ -25,10 +27,44 @@ public class ExactTestServiceImpl implements ExactTestService {
     private DeployInfoDao deployInfoDao;
 
     @Autowired
+    private CovApiMethodContrastDao covApiMethodContrastDao;
+
+    @Autowired
     private XmlUtils xmlUtils;
 
+    /**
+     * 从DB获取数据
+     * @param getApiParam
+     * @return
+     */
     @Override
-    public Map<String,List<String>> getApi(GetApiParam getApiParam){
+    public Map<String,List<String>> getApiMapListFromDb(GetApiParam getApiParam){
+        CovApiMethodContrastEntity covApiMethodContrastEntity = covApiMethodContrastDao.queryCovApiMethodContrast(getApiParam.getJobRecordUuid());
+        if(covApiMethodContrastEntity == null){
+            log.info("DB不存在接口数据,实时拉取");
+            return getApiMapList(getApiParam);
+        }
+        Map<String,List<String>> mapList = new HashMap<>();
+        String apiCovered = covApiMethodContrastEntity.getApiCovered();
+        String str = apiCovered.substring(1,apiCovered.length()-1);
+        List<String> apiCoveredList = Arrays.asList(str.split(",")).stream().map(s -> (s.trim())).collect(Collectors.toList());
+        String apiMissed = covApiMethodContrastEntity.getApiMissed();
+        String str2 = apiMissed.substring(1,apiMissed.length()-1);
+        List<String> apiMissedList = Arrays.asList(str2.split(",")).stream().map(s -> (s.trim())).collect(Collectors.toList());
+        mapList.put("covered",apiCoveredList);
+        mapList.put("missed",apiMissedList);
+        return mapList;
+
+    }
+
+
+    /**
+     *
+     * @param getApiParam
+     * @return
+     */
+    @Override
+    public Map<String,List<String>> getApiMapList(GetApiParam getApiParam){
         List<String> coveredMethodList = getApiList(getApiParam.getJobRecordUuid(), "1");
         List<String> coveredApiList = new ArrayList<>();
         for(String method : coveredMethodList){
@@ -36,15 +72,32 @@ public class ExactTestServiceImpl implements ExactTestService {
         }
         log.info("this is apiList = " + coveredApiList);
 
-        List<String> unCoveredMethodList = getApiList(getApiParam.getJobRecordUuid(), "0");
-        List<String> unCoveredApiList = new ArrayList<>();
-        for(String method : unCoveredMethodList){
-            unCoveredApiList.addAll(getApiListByMethod(getApiParam.getApplicationName(),method));
+        List<String> missedMethodList = getApiList(getApiParam.getJobRecordUuid(), "0");
+        List<String> missedApiList = new ArrayList<>();
+        for(String method : missedMethodList){
+            missedApiList.addAll(getApiListByMethod(getApiParam.getApplicationName(),method));
         }
-        log.info("this is apiList = " + unCoveredApiList);
+        log.info("this is missedApiList = " + missedApiList);
+        //原打算入库，存在数据过长，db存储资源消耗较大
+        CovApiMethodContrastEntity covApiMethodContrastEntity = new CovApiMethodContrastEntity();
+        covApiMethodContrastEntity.setApplicationName(getApiParam.getApplicationName());
+        covApiMethodContrastEntity.setJobRecordUuid(getApiParam.getJobRecordUuid());
+        covApiMethodContrastEntity.setApiCovered(coveredApiList.toString());
+        covApiMethodContrastEntity.setApiMissed(missedApiList.toString());
+//        covApiMethodContrastEntity.setMethodCovered(coveredMethodList.toString());
+//        covApiMethodContrastEntity.setMethodMissed(missedMethodList.toString());
+        covApiMethodContrastEntity.setGmtCreated(new Date());
+        covApiMethodContrastEntity.setGmtModified(new Date());
+        covApiMethodContrastEntity.setGmtDeleted(new Date(1665453653000L));
+        covApiMethodContrastEntity.setIsDeleted(0);
+        CovApiMethodContrastEntity covApiMethodContrastEntity1 = covApiMethodContrastDao.queryCovApiMethodContrast(covApiMethodContrastEntity.getJobRecordUuid());
+        if(covApiMethodContrastEntity1 == null){
+            covApiMethodContrastDao.insertCovApiMethodContrast(covApiMethodContrastEntity);
+        }else
+            covApiMethodContrastDao.updateCovApiMethodContrast(covApiMethodContrastEntity);
         Map<String,List<String>> map = new HashMap<>();
         map.put("covered",coveredApiList);
-        map.put("unCovered",unCoveredApiList);
+        map.put("missed",missedApiList);
         return map;
     }
 
@@ -98,7 +151,7 @@ public class ExactTestServiceImpl implements ExactTestService {
 
     public List<String> getApiListByMethod(String appName ,String serviceName){
         String result = getApiByMethod(appName,serviceName);
-        log.info("调用gtrace appName = {} , serviceName = {} , result = {} ",appName,serviceName,result);
+//        log.info("调用gtrace appName = {} , serviceName = {} , result = {} ",appName,serviceName,result);
         JSONObject jsonObject = JsonUtils.toJsonObject(result);
         int totalCount = (int)jsonObject.getJSONObject("data").get("totalCount");
         if(totalCount == 0){

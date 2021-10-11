@@ -1,6 +1,7 @@
 package com.xiaoju.basetech.service;
 
 import com.xiaoju.basetech.BaseTest;
+import com.xiaoju.basetech.entity.GetApiParam;
 import com.xiaoju.basetech.service.impl.ExactTestServiceImpl;
 import lombok.extern.log4j.Log4j2;
 import org.junit.Test;
@@ -34,6 +35,14 @@ public class ExactTestServiceImplTest extends BaseTest {
         String serviceName= "SysOperationLogRpcService.addLog(SysOperationLogMessageDTO)";
         List<String> list = exactTestService.getApiListByMethod(appName,serviceName);
         log.info("this is list " + list);
+    }
+
+    @Test
+    public void getApiMapTest(){
+        GetApiParam getApiParam = new GetApiParam();
+        getApiParam.setApplicationName("hcare-service");
+        getApiParam.setJobRecordUuid("testGetSubModuleFromDB2");
+        exactTestService.getApiMapList(getApiParam);
     }
 
 }

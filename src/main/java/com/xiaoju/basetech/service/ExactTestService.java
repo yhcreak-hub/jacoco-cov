@@ -7,7 +7,10 @@ import java.util.Map;
 
 public interface ExactTestService {
 
-    Map<String,List<String>>  getApi(GetApiParam getApiParam);
+    Map<String,List<String>>  getApiMapListFromDb(GetApiParam getApiParam);
+
+    Map<String,List<String>>  getApiMapList(GetApiParam getApiParam);
+
 
     List<String> getApiList(String uuids, String isCovered);
 

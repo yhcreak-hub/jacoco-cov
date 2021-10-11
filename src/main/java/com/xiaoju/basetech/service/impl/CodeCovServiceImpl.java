@@ -10,6 +10,7 @@ import com.xiaoju.basetech.dao.DeployInfoDao;
 import com.xiaoju.basetech.dao.ServiceInfoDao;
 import com.xiaoju.basetech.entity.*;
 import com.xiaoju.basetech.service.CodeCovService;
+import com.xiaoju.basetech.service.ExactTestService;
 import com.xiaoju.basetech.util.*;
 import groovy.json.JsonToken;
 import jodd.io.FileUtil;
@@ -93,6 +94,9 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     @Autowired
     private CommitInfoDao commitInfoDao;
+
+    @Autowired
+    private ExactTestService exactTestService;
 
     @Value(value = "${gitlab.token}" )
     private String gitLabToken;
@@ -400,11 +404,20 @@ public class CodeCovServiceImpl implements CodeCovService {
                     HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
                     return;
                 }
+                //不在触发覆盖率时调用，改为手动触发时调用
+                getApiMap(coverageReport);
             }).start();
         } catch (Exception e) {
             throw new ResponseException(envCoverRequest+": "+e.getMessage());
         }
 
+    }
+
+    public void getApiMap(CoverageReportEntity coverageReport){
+        GetApiParam getApiParam = new GetApiParam();
+        getApiParam.setApplicationName(coverageReport.getServiceName());
+        getApiParam.setJobRecordUuid(coverageReport.getUuid());
+        exactTestService.getApiMapList(getApiParam);
     }
 
     /**

@@ -18,20 +18,29 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping(value = "/excat")
+@RequestMapping(value = "/exact")
 @Log4j2
-public class ExcatTestController {
+public class ExactTestController {
     @Autowired
     private ExactTestService exactTestService;
 
     @Value(value = "${jacoco.token}")
     private String jacocoToken;
-    @PostMapping(value = "/getApi")
-    public HttpResult<Map<String,List<String>>> getApi(HttpServletRequest request , @RequestBody @Valid GetApiParam getApiParam){
+    @PostMapping(value = "/getApiMapList2")
+    public HttpResult<Map<String,List<String>>> getApiMapList(HttpServletRequest request , @RequestBody @Valid GetApiParam getApiParam){
         if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
             log.warn("token wrong");
             return HttpResult.permissionForbidden();
         }
-        return HttpResult.success(exactTestService.getApi(getApiParam));
+        return HttpResult.success(exactTestService.getApiMapList(getApiParam));
+    }
+
+    @PostMapping(value = "/getApiMapList")
+    public HttpResult<Map<String,List<String>>> getApiMapListFromDb(HttpServletRequest request , @RequestBody @Valid GetApiParam getApiParam){
+        if(null==request.getHeader("token") || !jacocoToken.equals(request.getHeader("token").toLowerCase())){
+            log.warn("token wrong");
+            return HttpResult.permissionForbidden();
+        }
+        return HttpResult.success(exactTestService.getApiMapListFromDb(getApiParam));
     }
 }
