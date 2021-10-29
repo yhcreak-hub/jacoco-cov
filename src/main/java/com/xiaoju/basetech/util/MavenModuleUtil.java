@@ -248,6 +248,7 @@ public class MavenModuleUtil {
             if (moduleM.find()) {
                 modules = moduleM.group();
                 modules = modules.replaceAll("<!--<module>.*?</module>-->", ",");
+                modules = modules.replaceAll("<!--.*?-->",",");
                 modules = modules.replaceAll("</?modules?>", ",");
                 String[] module = modules.split(",");
                 for (String m : module) {
