@@ -468,9 +468,9 @@ public class CodeCovServiceImpl implements CodeCovService {
                             }else{
                                 builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(subModulePath+"/" +module +"/target/classes/com/ ").exists()){
+                            if(new File(subModulePath+"/" +module +"/target/classes/com/").exists()){
                                 builder.append("--classfiles ./" + module + "/target/classes/com/ ");
-                            }else if(new File(subModulePath+"/" +module +"service/target/classes/com/ ").exists()){
+                            }else if(new File(subModulePath+"/" +module +"service/target/classes/com/").exists()){
                                 builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
                             }else{
                                 builder.append("--classfiles ./" + module + " ");

@@ -47,10 +47,16 @@ public class ExactTestServiceImpl implements ExactTestService {
         Map<String,List<String>> mapList = new HashMap<>();
         String apiCovered = covApiMethodContrastEntity.getApiCovered();
         String str = apiCovered.substring(1,apiCovered.length()-1);
-        List<String> apiCoveredList = Arrays.asList(str.split(",")).stream().map(s -> (s.trim())).collect(Collectors.toList());
+        List<String> apiCoveredList = new ArrayList<>();
+        if(!"".equals(str)){
+            apiCoveredList = Arrays.asList(str.split(",")).stream().map(s -> (s.trim())).collect(Collectors.toList());
+        }
         String apiMissed = covApiMethodContrastEntity.getApiMissed();
         String str2 = apiMissed.substring(1,apiMissed.length()-1);
-        List<String> apiMissedList = Arrays.asList(str2.split(",")).stream().map(s -> (s.trim())).collect(Collectors.toList());
+        List<String> apiMissedList = new ArrayList<>();
+        if(!"".equals(str2)){
+            apiMissedList = Arrays.asList(str2.split(",")).stream().map(s -> (s.trim())).collect(Collectors.toList());
+        }
         mapList.put("covered",apiCoveredList);
         mapList.put("missed",apiMissedList);
         return mapList;
