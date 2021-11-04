@@ -85,6 +85,8 @@ public class CodeCloneExecutor {
                 }
             }
             log.info("uuid {}完成下载代码...", uuid);
+            //当前路径定位到包含submodule的路径
+//            coverageReport.setNowLocalPath(nowLocalPath+coverageReport.getSubModule());
             coverageReport.setRequestStatus(Constants.JobStatus.CLONE_DONE.val());
         } catch (Exception e) {
             log.error("下载代码发生异常:{}", coverageReport.getUuid(), e.getMessage());
@@ -118,14 +120,16 @@ public class CodeCloneExecutor {
         if(list!=null)
             for (File innerFilePath : list) {
                 if(innerFilePath.isDirectory()){
-                    if(innerFilePath.toString().endsWith(fileName)){
+                    if(fileName.contains(innerFilePath.toString().substring(innerFilePath.toString().lastIndexOf("/")+1))){
+//                    if(innerFilePath.toString().endsWith(fileName)){
                         return innerFilePath.toString();
-                    }else{
-                        s = getResPath(innerFilePath.toString(),fileName);
-                        if(!s.equals("")){
-                            return s;
-                        }
                     }
+//                    else{
+//                        s = getResPath(innerFilePath.toString(),fileName);
+//                        if(!s.equals("")){
+//                            return s;
+//                        }
+//                    }
                 }
             }
         return s;

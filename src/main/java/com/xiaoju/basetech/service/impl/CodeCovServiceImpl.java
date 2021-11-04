@@ -405,7 +405,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                     return;
                 }
                 //不在触发覆盖率时调用，改为手动触发时调用
-                getApiMap(coverageReport);
+//                getApiMap(coverageReport);
             }).start();
         } catch (Exception e) {
             throw new ResponseException(envCoverRequest+": "+e.getMessage());

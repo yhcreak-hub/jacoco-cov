@@ -40,7 +40,7 @@ public class ExactTestServiceImpl implements ExactTestService {
     @Override
     public Map<String,List<String>> getApiMapListFromDb(GetApiParam getApiParam){
         CovApiMethodContrastEntity covApiMethodContrastEntity = covApiMethodContrastDao.queryCovApiMethodContrast(getApiParam.getJobRecordUuid());
-        if(covApiMethodContrastEntity == null){
+        if(covApiMethodContrastEntity == null || "[]".equals(covApiMethodContrastEntity.getApiCovered()) || "".equals(covApiMethodContrastEntity.getApiCovered())){
             log.info("DB不存在接口数据,实时拉取");
             return getApiMapList(getApiParam);
         }
