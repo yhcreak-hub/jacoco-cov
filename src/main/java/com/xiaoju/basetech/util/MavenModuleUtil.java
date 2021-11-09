@@ -230,6 +230,12 @@ public class MavenModuleUtil {
     }
 
     //获取pom中有效的modules列表
+
+    /**
+     *
+     * @param pomPath
+     * @return
+     */
     public static ArrayList<String> getValidModules(String pomPath) {
         ArrayList<String> validModuleList = new ArrayList<>();
         BufferedReader reader = null;
@@ -256,6 +262,49 @@ public class MavenModuleUtil {
                         validModuleList.add(m);
                     }
                 }
+            }
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                reader.close();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+        return validModuleList;
+    }
+
+    public static ArrayList<String> getGradleModules(String gradlePath) {
+        ArrayList<String> validModuleList = new ArrayList<>();
+        BufferedReader reader = null;
+        try {
+            reader = new BufferedReader(new FileReader(gradlePath));
+            StringBuilder sb = new StringBuilder();
+            String s;
+            while ((s = reader.readLine()) != null) {
+                sb.append(s.trim());
+            }
+            String gradleStr = sb.toString();
+            String moduleregex = "(include ')(.*?)(')";
+            Pattern modulepattern = Pattern.compile(moduleregex);
+            Matcher moduleM = modulepattern.matcher(gradleStr);
+            String modules;
+            while (moduleM.find()) {
+                modules = moduleM.group(2);
+                validModuleList.add(modules);
+
+//                modules = modules.replaceAll("<!--<module>.*?</module>-->", ",");
+//                modules = modules.replaceAll("<!--.*?-->",",");
+//                modules = modules.replaceAll("inclue?", ",");
+//                String[] module = modules.split(",");
+//                for (String m : module) {
+//                    if (!m.equals("")) {
+//                        validModuleList.add(m);
+//                    }
+//                }
             }
         } catch (FileNotFoundException e) {
             e.printStackTrace();

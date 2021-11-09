@@ -43,5 +43,7 @@ public class CoverageReportEntity {
     private Integer from;
     private String logFile = "";
     private String serviceName = "";
+    //1=maven ，2=gradle
+    private Integer serviceType=1;
 
 }

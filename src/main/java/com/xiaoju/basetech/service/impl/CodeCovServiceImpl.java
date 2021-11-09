@@ -298,8 +298,14 @@ public class CodeCovServiceImpl implements CodeCovService {
         DeployInfoEntity deployInfo = new DeployInfoEntity();
         deployInfo.setUuid(coverageReport.getUuid());
         deployInfo.setCodePath(coverageReport.getNowLocalPath());
+        ArrayList<String> moduleList = new ArrayList<>();
         String pomPath = deployInfo.getCodePath() +coverageReport.getSubModule()+ "/pom.xml";
-        ArrayList<String> moduleList = MavenModuleUtil.getValidModules(pomPath);
+        if(coverageReport.getServiceType()==1){
+            moduleList = MavenModuleUtil.getValidModules(pomPath);
+        }else{
+            pomPath = deployInfo.getCodePath() +coverageReport.getSubModule()+ "/settings.gradle";
+            moduleList = MavenModuleUtil.getGradleModules(pomPath);
+        }
         StringBuilder moduleNames = new StringBuilder("");
         for (String module : moduleList) {
             moduleNames.append(module + ",");
@@ -453,10 +459,15 @@ public class CodeCovServiceImpl implements CodeCovService {
                 String subModulePath = deployInfoEntity.getCodePath()+coverageReport.getSubModule();
                 String[] moduleList = deployInfoEntity.getChildModules().split(",");
                 StringBuilder builder = new StringBuilder("java -jar " + JACOCO_PATH + " report " + execPath + "/jacoco.exec ");
+                //gradle 构建目录 target -> build
+                String buildPath="target";
+                if(coverageReport.getServiceType()==2){
+                    buildPath="build";
+                }
                 // 单模块的时候没有moduleList
                 if (moduleList.length == 0) {
                     builder.append("--sourcefiles ./src/main/java/ ");
-                    builder.append("--classfiles ./target/classes/com/ ");
+                    builder.append("--classfiles ./"+buildPath+"/classes/com/ ");
                 } else {
                     // 多模块
                     for (String module : moduleList) {
@@ -468,10 +479,24 @@ public class CodeCovServiceImpl implements CodeCovService {
                             }else{
                                 builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(subModulePath+"/" +module +"/target/classes/com/").exists()){
-                                builder.append("--classfiles ./" + module + "/target/classes/com/ ");
-                            }else if(new File(subModulePath+"/" +module +"service/target/classes/com/").exists()){
-                                builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
+                            if(new File(subModulePath+"/" +module +"/"+buildPath+"/classes/").exists()){
+                                if(new File(subModulePath+"/" +module +"/"+buildPath+"/classes/com").exists()){
+                                    builder.append("--classfiles ./" + module + "/"+buildPath+"/classes/com/ ");
+
+                                }else if(new File(subModulePath+"/" +module +"/"+buildPath+"/classes/java").exists()){
+                                    builder.append("--classfiles ./" + module + "/"+buildPath+"/classes/java/ ");
+                                }else
+                                    builder.append("--classfiles ./" + module + "/"+buildPath+"/classes/ ");
+                            }else if(new File(subModulePath+"/" +module +"service/"+buildPath+"/classes/").exists()){
+                                if(new File(subModulePath+"/" +module +"service/"+buildPath+"/classes/com/").exists()){
+                                    builder.append("--classfiles ./" + module + "service/"+buildPath+"/classes/com/ ");
+
+                                }else if(new File(subModulePath+"/" +module +"service/"+buildPath+"/classes/java").exists()){
+                                    builder.append("--classfiles ./" + module + "service/"+buildPath+"/classes/java/ ");
+                                }
+                                else{
+                                    builder.append("--classfiles ./" + module + "service/"+buildPath+"/classes/ ");
+                                }
                             }else{
                                 builder.append("--classfiles ./" + module + " ");
                             }
@@ -560,10 +585,10 @@ public class CodeCovServiceImpl implements CodeCovService {
                             }else{
                                 builder.append("--sourcefiles ./" + module + " ");
                             }
-                            if(new File(subModulePath+"/" +module +"/target/classes/com/ ").exists()){
-                                builder.append("--classfiles ./" + module + "/target/classes/com/ ");
-                            }else if(new File(subModulePath+"/" +module +"service/target/classes/com/ ").exists()){
-                                builder.append("--classfiles ./" + module + "service/target/classes/com/ ");
+                            if(new File(subModulePath+"/" +module +"/"+buildPath+"/classes/com/ ").exists()){
+                                builder.append("--classfiles ./" + module + "/"+buildPath+"/classes/com/ ");
+                            }else if(new File(subModulePath+"/" +module +"service/"+buildPath+"/classes/com/ ").exists()){
+                                builder.append("--classfiles ./" + module + "service/"+buildPath+"/classes/com/ ");
                             }else{
                                 builder.append("--classfiles ./" + module + " ");
                             }

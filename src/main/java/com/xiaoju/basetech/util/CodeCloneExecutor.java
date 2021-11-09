@@ -85,6 +85,13 @@ public class CodeCloneExecutor {
                     throw new ResponseException(coverageReport.getBaseVersion());
                 }
             }
+            if(new File(nowLocalPath+"/pom.xml").exists()){
+                //设置项目类型为maven
+                coverageReport.setServiceType(1);
+            }else{
+                //设置项目类型为gradle
+                coverageReport.setServiceType(2);
+            }
             log.info("uuid {}完成下载代码...", uuid);
             //当前路径定位到包含submodule的路径
 //            coverageReport.setNowLocalPath(nowLocalPath+coverageReport.getSubModule());
