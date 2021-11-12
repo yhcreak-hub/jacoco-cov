@@ -6,6 +6,7 @@ import lombok.Data;
 @Data
 public class CodeCommitParam {
     private String  serviceName;
+    private String idOrPath;
     private String branch;
     private String startTime;
     private String endTime;

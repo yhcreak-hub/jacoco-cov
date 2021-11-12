@@ -702,7 +702,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                 log.error("参数错误:serviceName");
                 throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("serviceName"));
             }
-            List<Commit> commits = gitLabApi.getCommitsApi().getCommits(idOrPath, codeCommitParam.getBranch(), start, end);
+            List<Commit> commits = gitLabApi.getCommitsApi().getCommits(codeCommitParam.getIdOrPath(), codeCommitParam.getBranch(), start, end);
             if(null == commits){
                     System.out.println("commits is null");
                     return null;
@@ -712,6 +712,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                     if (!username.contains(commit.getAuthorName())){
                         user = new CommitUserEntity();
                         user.setName(commit.getAuthorName());
+                        user.setAuthorEmail(commit.getAuthorEmail());
                         user.setLine(0);
                         user.setCommitTimes(0);
                         map.put(commit.getAuthorName(),user);
@@ -720,7 +721,7 @@ public class CodeCovServiceImpl implements CodeCovService {
                         user = map.get(commit.getAuthorName());
                     }
                     System.out.print(commit.getAuthorName()+sdf.format(commit.getCommittedDate()));
-                    commit = gitLabApi.getCommitsApi().getCommit(idOrPath, commit.getShortId());
+                    commit = gitLabApi.getCommitsApi().getCommit(codeCommitParam.getIdOrPath(), commit.getShortId());
                     if(codeCommitParam.getIgMerge() && commit.getTitle().toLowerCase().contains("merge")){
                         continue;
                     }
@@ -874,34 +875,43 @@ public class CodeCovServiceImpl implements CodeCovService {
      * @return
      */
     public CommitResultEntity getCommitInfoByRef(String projectName,String ref){
-        CommitResultEntity commitResultEntity = new CommitResultEntity();
         List<CommitInfoDTO> commitInfoDTOS = commitInfoDao.queryCommitInfo(projectName,ref);
-        Set<String> username= new HashSet<>();
-        Map<String, CommitUserEntity> map = new HashMap<>();
-        int totalLine=0;
-        for(CommitInfoDTO commitInfoDTO : commitInfoDTOS){
-            CommitUserEntity user = null;
-            String userName = commitInfoDTO.getUserName();
-            if (!username.contains(userName)){
-                user = new CommitUserEntity();
-                user.setName(userName);
-                user.setAuthorEmail(commitInfoDTO.getAuthorEmail());
-                user.setLine(0);
-                user.setCommitTimes(0);
-                map.put(userName,user);
-                username.add(userName);
-            }else {
-                user = map.get(userName);
-            }
-            totalLine+=commitInfoDTO.getTotalCommitsCount();
-            user.setLine(user.getLine()+commitInfoDTO.getTotalCommitsCount());
-            user.setCommitTimes(user.getCommitTimes()+1);
-            System.out.println("变更行数:"+commitInfoDTO.getTotalCommitsCount()+",累计变更行数："+user.getLine()+",累计提交次数："+user.getCommitTimes());
-        }
-        List<CommitUserEntity> commitUserEntities = FormUtils.mapToList(map);
-        commitResultEntity.setTotalLine(totalLine);
-        commitResultEntity.setCommitUsers(commitUserEntities);
-        return commitResultEntity;
+        CodeCommitParam codeCommitParam = new CodeCommitParam();
+        codeCommitParam.setBranch(ref);
+        codeCommitParam.setServiceName(projectName);
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        codeCommitParam.setIdOrPath(commitInfoDTOS.get(0).getProjectId());
+        codeCommitParam.setStartTime(sdf.format(TimeUtils.getMinuteDate(commitInfoDTOS.get(0).getGmtCreated(),-3)));
+        codeCommitParam.setEndTime(sdf.format(TimeUtils.getMinuteDate(commitInfoDTOS.get(commitInfoDTOS.size()-1).getGmtCreated(),3)));
+        return getCodeCommitsByTime(codeCommitParam);
+
+
+//        Set<String> username= new HashSet<>();
+//        Map<String, CommitUserEntity> map = new HashMap<>();
+//        int totalLine=0;
+//        for(CommitInfoDTO commitInfoDTO : commitInfoDTOS){
+//            CommitUserEntity user = null;
+//            String userName = commitInfoDTO.getUserName();
+//            if (!username.contains(userName)){
+//                user = new CommitUserEntity();
+//                user.setName(userName);
+//                user.setAuthorEmail(commitInfoDTO.getAuthorEmail());
+//                user.setLine(0);
+//                user.setCommitTimes(0);
+//                map.put(userName,user);
+//                username.add(userName);
+//            }else {
+//                user = map.get(userName);
+//            }
+//            totalLine+=commitInfoDTO.getTotalCommitsCount();
+//            user.setLine(user.getLine()+commitInfoDTO.getTotalCommitsCount());
+//            user.setCommitTimes(user.getCommitTimes()+1);
+//            System.out.println("变更行数:"+commitInfoDTO.getTotalCommitsCount()+",累计变更行数："+user.getLine()+",累计提交次数："+user.getCommitTimes());
+//        }
+//        List<CommitUserEntity> commitUserEntities = FormUtils.mapToList(map);
+//        commitResultEntity.setTotalLine(totalLine);
+//        commitResultEntity.setCommitUsers(commitUserEntities);
+//        return commitResultEntity;
     }
 
     /**

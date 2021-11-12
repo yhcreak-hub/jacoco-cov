@@ -22,6 +22,7 @@
         SELECT * FROM commit_info
         WHERE `ref`=#{ref}
         AND `project_name`=#{projectName}
+        order by `gmt_created`
     </select>
 
     <insert id="insertCommitInfo" parameterType="com.xiaoju.basetech.entity.CommitInfoDTO">
