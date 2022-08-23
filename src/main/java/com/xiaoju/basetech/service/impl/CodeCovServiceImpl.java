@@ -404,8 +404,6 @@ public class CodeCovServiceImpl implements CodeCovService {
                     HttpUtils.postJsonArray(magicGetCoverageDetails,codeCovService.getCoverResult(coverageReport.getUuid()));
                     return;
                 }
-                //不在触发覆盖率时调用，改为手动触发时调用
-                getApiMap(coverageReport);
             }).start();
         } catch (Exception e) {
             throw new ResponseException(envCoverRequest+": "+e.getMessage());
@@ -413,12 +411,6 @@ public class CodeCovServiceImpl implements CodeCovService {
 
     }
 
-    public void getApiMap(CoverageReportEntity coverageReport){
-        GetApiParam getApiParam = new GetApiParam();
-        getApiParam.setApplicationName(coverageReport.getServiceName());
-        getApiParam.setJobRecordUuid(coverageReport.getUuid());
-        exactTestService.getApiMapList(getApiParam);
-    }
 
     /**
      * 从项目机器上拉取功能测试的执行轨迹.exec文件，计算增量方法覆盖率
@@ -439,7 +431,7 @@ public class CodeCovServiceImpl implements CodeCovService {
         try {
             int exitCode = CmdExecutor.executeCmd(new String[]{"cd " + coverageReport.getNowLocalPath() + "&&java -jar " +
                     JACOCO_PATH + " dump --address " + deployInfoEntity.getAddress() + " --port " +
-                    deployInfoEntity.getPort() + " --destfile "+execPath+"/newjacoco.exec"}, CMD_TIMEOUT);
+                    deployInfoEntity.getPort() + " --destfile "+execPath+"/newjacoco.exec --reset"}, CMD_TIMEOUT);
 
             if (exitCode == 0) {
                 //判断是否有上个版本的jacoco.exec文件，有则与新的合并

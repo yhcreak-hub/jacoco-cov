@@ -17,5 +17,8 @@ public class EnvCoverRequest extends CoverBaseRequest{
     private String gitUserName;
     private String gitPassword;
     private String sourceCode;
+    private String apiId;
+    private String appId;
+    private String model;
 
 }

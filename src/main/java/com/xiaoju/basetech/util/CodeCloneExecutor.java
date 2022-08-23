@@ -57,26 +57,26 @@ public class CodeCloneExecutor {
             if(0!=gitHandler.cloneByToken(gitUrl,nowLocalPath,coverageReport.getNowVersion())){
                 throw new ResponseException(coverageReport.getNowVersion());
             }
-            //最后一次获取subModule
-            if(coverageReport.getSubModule().equals("")){
-                String sb = getResPath(nowLocalPath,coverageReport.getServiceName());
-                if(!sb.equals("")){
-                    sb = sb.substring(nowLocalPath.length());
-                    coverageReport.setSubModule(sb);
-                    coverageReportDao.updateCoverageReportByReport(coverageReport);
-//                    diff_service_info库建好后打开
-                    ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
-                    if(serviceInfoEntity != null){
-                        serviceInfoEntity.setSubModule(sb);
-                        serviceInfoDao.updateServiceInfo(serviceInfoEntity);
-                    }else{
-                        ServiceInfoEntity serviceInfoEntity1 = new ServiceInfoEntity();
-                        serviceInfoEntity1.setServiceName(coverageReport.getServiceName());
-                        serviceInfoEntity1.setSubModule(sb);
-                        serviceInfoDao.insertServiceInfo(serviceInfoEntity1);
-                    }
-                }
-            }
+            //最后一次获取subModule(逻辑不合理，存在childmodule和项目同名情况，注销此段代码)
+//            if(coverageReport.getSubModule().equals("")){
+//                String sb = getResPath(nowLocalPath,coverageReport.getServiceName());
+//                if(!sb.equals("")){
+//                    sb = sb.substring(nowLocalPath.length());
+//                    coverageReport.setSubModule(sb);
+//                    coverageReportDao.updateCoverageReportByReport(coverageReport);
+////                    diff_service_info库建好后打开
+//                    ServiceInfoEntity serviceInfoEntity = serviceInfoDao.queryServiceInfo(coverageReport.getServiceName());
+//                    if(serviceInfoEntity != null){
+//                        serviceInfoEntity.setSubModule(sb);
+//                        serviceInfoDao.updateServiceInfo(serviceInfoEntity);
+//                    }else{
+//                        ServiceInfoEntity serviceInfoEntity1 = new ServiceInfoEntity();
+//                        serviceInfoEntity1.setServiceName(coverageReport.getServiceName());
+//                        serviceInfoEntity1.setSubModule(sb);
+//                        serviceInfoDao.insertServiceInfo(serviceInfoEntity1);
+//                    }
+//                }
+//            }
             if (coverageReport.getType() == Constants.ReportType.DIFF.val()) {
                 String baseLocalPath = CODE_ROOT + uuid + "/" + coverageReport.getBaseVersion().replace("/", "_");
                 coverageReport.setBaseLocalPath(baseLocalPath);

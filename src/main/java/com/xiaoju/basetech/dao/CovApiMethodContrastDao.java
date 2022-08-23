@@ -1,6 +1,7 @@
 package com.xiaoju.basetech.dao;
 
 import com.xiaoju.basetech.entity.CovApiMethodContrastEntity;
+import com.xiaoju.basetech.entity.CovMethodEntity;
 import com.xiaoju.basetech.entity.ServiceInfoEntity;
 import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Service;

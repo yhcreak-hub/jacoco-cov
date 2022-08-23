@@ -20,7 +20,7 @@ import java.util.*;
 @Log4j2
 @Component
 public class XmlUtils {
-    @Value(value = "impl")
+    @Value(value = "impl,")
     private String packageReg;
 
     @Value(value = "<init>,tostring,<clinit>")
@@ -94,14 +94,13 @@ public class XmlUtils {
     }
     /**
      *
-     * @param filename
-     * @param isCovered
-     * @return 返回类及方法列表
+     * @param filename xml文件绝对路径
+     * @return 返回类、方法及是否覆盖的信息
      */
-    public Map<String,List<String>> parserXml2(String filename , String isCovered) {
+    public Map<String,Map<String,String>> parserXml2(String filename) {
 
         SAXReader saxReader = new SAXReader();
-        Map<String,List<String>> classMap = new HashMap<>();
+        Map<String,Map<String,String>> classMap = new HashMap<>();
         File inputXml = new File(filename);
         if(!inputXml.exists())
         {
@@ -120,7 +119,7 @@ public class XmlUtils {
                     for (Iterator j = element.elementIterator(); j.hasNext(); ) {
                         Element node = (Element) j.next();
                         if(checkElement(node)){
-                            List<String> list = new ArrayList<>();
+                            Map<String,String> methodMap = new HashMap<>();
                             for(Iterator m = node.elementIterator(); m.hasNext();){
                                 Element method = (Element)m.next();
                                 if(checkElement(method)){
@@ -128,27 +127,19 @@ public class XmlUtils {
                                         Element type = (Element)t.next();
                                         if(checkElement(type)){
                                             //如果入参在规定内，则按照规定返回，否则返回全部，0：未覆盖，1：覆盖
-                                            if(Arrays.asList("0","1").contains(isCovered)){
-                                                if(type.attributeValue("covered").equals(isCovered))
-                                                {
-                                                    list.add(method.attributeValue("name")+getMethodArgs(method.attributeValue("desc")));
-                                                }
-                                            }
-                                            else
-                                                list.add(method.attributeValue("name")+getMethodArgs(method.attributeValue("desc")));
+                                            methodMap.put(method.attributeValue("name"),type.attributeValue("covered"));
                                         }
                                     }
                                 }
                             }
-                            if(list.size()!=0){
-                                classMap.put(node.attributeValue("name"),list);
+                            if(methodMap.size()!=0){
+                                classMap.put(node.attributeValue("name"),methodMap);
                             }
                         }
 
                     }
                 }
             }
-            log.info("xml解析结果为："+JsonUtils.toJson(classMap));
         } catch (DocumentException e) {
             log.error(e.getMessage());
         }
@@ -161,36 +152,36 @@ public class XmlUtils {
      * @return
      */
     public Boolean checkElement(Element element){
-        Boolean blean = Boolean.FALSE;
-        List<String> packageList = Arrays.asList(packageReg.split(","));
-        List<String> methodList = Arrays.asList(methodReg.split(","));
+        Boolean blean = Boolean.TRUE;
+//        List<String> packageList = Arrays.asList(packageReg.split(","));
+//        List<String> methodList = Arrays.asList(methodReg.split(","));
 
         String elName = element.getName().toLowerCase();
-        if(elName.equals("package")){
-            for(String list : packageList){
-                if(element.attributeValue("name").toLowerCase().contains(list)){
-                    blean = Boolean.TRUE;
-                    break;
-                }
-            }
-        }
-        else if(elName.equals("class")){
-            if(element.attributeValue(("name")).endsWith("Impl")){
-                blean = Boolean.TRUE;
-            }
-        }
-        else if(elName.equals("method")){
-            blean = Boolean.TRUE;
-            for(String list : methodList){
-                if(element.attributeValue("name").toLowerCase().equals(list)){
-                    blean = Boolean.FALSE;
-                    break;
-                }
-            }
-        }
-        else if(elName.equals("counter")){
-            if(element.attributeValue("type").toLowerCase().equals("method")){
-                blean = Boolean.TRUE;
+//        if(elName.equals("package")){
+//            for(String list : packageList){
+//                if(element.attributeValue("name").toLowerCase().contains(list)){
+//                    blean = Boolean.TRUE;
+//                    break;
+//                }
+//            }
+//        }
+//        else if(elName.equals("class")){
+//            if(element.attributeValue(("name")).endsWith("Impl")){
+//                blean = Boolean.TRUE;
+//            }
+//        }
+//        else if(elName.equals("method")){
+//            blean = Boolean.TRUE;
+//            for(String list : methodList){
+//                if(element.attributeValue("name").toLowerCase().equals(list)){
+//                    blean = Boolean.FALSE;
+//                    break;
+//                }
+//            }
+//        }
+        if(elName.equals("counter")){
+            if(!element.attributeValue("type").toLowerCase().equals("method")){
+                blean = Boolean.FALSE;
             }
         }
         return blean;

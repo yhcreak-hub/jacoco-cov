@@ -1,5 +1,8 @@
 package com.xiaoju.basetech.service;
 
+import com.xiaoju.basetech.entity.CovGetMethodByApiParam;
+import com.xiaoju.basetech.entity.CovMethodDTO;
+import com.xiaoju.basetech.entity.CoverageReportEntity;
 import com.xiaoju.basetech.entity.GetApiParam;
 
 import java.util.List;
@@ -12,6 +15,9 @@ public interface ExactTestService {
     Map<String,List<String>>  getApiMapList(GetApiParam getApiParam);
 
 
-    List<String> getApiList(String uuids, String isCovered);
+    List<String> getApiList(String uuids);
 
+    Map<String,Map<String,String>> getMethodByApi(CovGetMethodByApiParam param);
+
+    List<Map<String,List<String>>> getMethodByXmlReport(CovMethodDTO covMethodDTO);
 }
