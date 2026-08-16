@@ -208,4 +208,60 @@ public class XmlUtils {
 
         return sb.toString();
     }
+
+
+    public List<Map<String,Object>> parserXmlETF(String filename) {
+
+        SAXReader saxReader = new SAXReader();
+        List<Map<String,Object>> list = new ArrayList<>();
+        File inputXml = new File(filename);
+        if(!inputXml.exists())
+        {
+            log.error("xmlreport 不存在 , 请重新触发jacoco覆盖率执行生成最新报告");
+            throw new ResponseException(ErrorCode.INVALID_PARAMETER.getCode(),ErrorCode.INVALID_PARAMETER.getMsg("uuid"));
+
+        }
+        try {
+
+            saxReader.setEntityResolver(new IgnoreDTDEntityResolver());
+            Document document = saxReader.read(inputXml);
+            Element root = document.getRootElement();
+            //第一层
+            for (Iterator i = root.elementIterator(); i.hasNext(); ) {
+                Element element = (Element) i.next();
+                if(checkElement(element)){
+                    //第二层
+                    for (Iterator j = element.elementIterator(); j.hasNext(); ) {
+                        Element node = (Element) j.next();
+                        if(checkElement(node)){
+                            Map<String,String> methodMap = new HashMap<>();
+                            //第三层
+                            Map<String,Object> classMap = new HashMap<>();
+
+                            for(Iterator m = node.elementIterator(); m.hasNext();){
+                                Element method = (Element)m.next();
+                                String name = method.getName();
+                                String text = method.getText();
+                                if(method.getName().equals("UnderlyingSecurityID")){
+                                    classMap.put("UnderlyingSecurityID",method.getText());
+                                }else if(method.getName().equals("UnderlyingSecurityIDSource")) {
+                                    classMap.put("UnderlyingSecurityIDSource", method.getText());
+                                }
+                            }
+                            classMap.put("DeliveryQty",0);
+                            classMap.put("SubstCash",10000);
+                            list.add(classMap);
+//                            if(methodMap.size()!=0){
+//                                classMap.put(node.attributeValue("name"),methodMap);
+//                            }
+                        }
+
+                    }
+                }
+            }
+        } catch (DocumentException e) {
+            log.error(e.getMessage());
+        }
+        return list;
+    }
 }
