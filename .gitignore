@@ -1,6 +1,12 @@
 /target/
 !.mvn/wrapper/maven-wrapper.jar
 
+### macOS ###
+.DS_Store
+
+### 运行时日志 ###
+log/
+
 ### STS ###
 .apt_generated
 .classpath
